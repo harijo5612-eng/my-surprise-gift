@@ -55,8 +55,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <section id="admin" class="panel"><h2 class="section" style="margin-top:0">🔐 Admin Dashboard (Demo)</h2><p class="small">இந்த demo-வில் இந்த browser-ல் சேமித்த orders மட்டுமே தெரியும். எல்லா customer orders-க்கும் online database தேவை.</p><div id="adminLogin"><label>Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Firebase password"><button class="btn alt" onclick="login()">Secure Admin Login</button><p id="authMessage" class="small" aria-live="polite"></p></div><div id="adminArea" class="hidden"><div class="row"><span id="adminIdentity" class="small"></span><button class="btn light" onclick="logout()">Logout</button></div><div class="row"><strong id="orderCount">Orders: 0</strong><button class="btn light" onclick="exportOrders()">Download CSV</button></div><div id="ordersTable"></div></div></section>
 </main>
 <footer><strong>MySurpriseGift.com</strong><br>Made with ❤️ for your special moments<br><span class="small">Firebase Admin Authentication is enabled. Orders are still browser-demo only; Firestore order storage and online payments are not connected yet.</span></footer>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script 
+<script 
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyA7B3DnzAUtH1IvgmycqtwfUTGHajMqL4",
