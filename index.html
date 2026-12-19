@@ -101,10 +101,11 @@ async function login(){
  try{
   const credential=await auth.signInWithEmailAndPassword(email,password);
   if(credential.user.uid!==ADMIN_UID){
-   await auth.signOut();
-   msg.textContent='இந்த கணக்கிற்கு Admin அனுமதி இல்லை.';
-   return;
-  }
+  msg.textContent='Login UID: '+credential.user.uid+
+    ' | Code UID: '+ADMIN_UID;
+  await auth.signOut();
+  return;
+}
   msg.textContent='Admin login வெற்றி.';
  }catch(error){
   msg.textContent='Login தோல்வி: '+(error.code||'தெரியாத பிழை')+' — Email/Password சரிபார்க்கவும்.';
