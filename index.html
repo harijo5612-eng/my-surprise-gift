@@ -117,12 +117,42 @@ let cart=JSON.parse(localStorage.getItem('sg_cart')||'[]');
 function save(){localStorage.setItem('sg_cart',JSON.stringify(cart));renderCart()}
 function add(name,price){let x=cart.find(i=>i.name===name);if(x)x.qty++;else cart.push({name,price,qty:1});save()}
 const cakes = [
-{name:'Chocolate Cake',half:800,full:1400,image:'IMAGE_URL'},
-{name:'Black Forest',half:750,full:1300,image:'IMAGE_URL'},
-{name:'White Forest',half:750,full:1300,image:'IMAGE_URL'},
-{name:'Butterscotch',half:700,full:1200,image:'IMAGE_URL'},
-{name:'Red Velvet',half:900,full:1600,image:'IMAGE_URL'},
-{name:'Pineapple Cake',half:650,full:1100,image:'IMAGE_URL'}
+{
+ name:'Chocolate Cake',
+ half:800,
+ full:1400,
+ image:'https://imagemo.fsn1.your-objectstorage.com/images/2024/05/20/preview_664acad209c391716177618.png'
+},
+{
+ name:'Black Forest',
+ half:750,
+ full:1300,
+ image:'https://margaritatorti.bg/cdn/shop/files/torta-shvartsvald.png?v=1766794244&width=1200'
+},
+{
+ name:'White Forest',
+ half:750,
+ full:1300,
+ image:'https://doonmemories.com/cdn/shop/files/WHITEFOREST.jpg?v=1781456284'
+},
+{
+ name:'Butterscotch',
+ half:700,
+ full:1200,
+ image:'https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_300%2Ch_300%2Cc_fit/FOOD_CATALOG/IMAGES/CMS/2026/2/28/b27b6772-84a7-4d7c-952d-85f1c5c9dae0_0f586829-c4ca-4d54-83c9-d95de53df7a9.PNG'
+},
+{
+ name:'Red Velvet',
+ half:900,
+ full:1600,
+ image:'https://cdn.store-assets.com/s/615752/i/20468903.jpg?width=1024'
+},
+{
+ name:'Pineapple Cake',
+ half:650,
+ full:1100,
+ image:'https://cdnnew.igp.com/f_auto%2Cq_auto%2Ct_pnopt20prodlp/products/p-gorgeous-and-creamy-pineapple-cake-2-kg--191892-m.jpg'
+}
 ];
 function openCakesGallery(){
  document.getElementById('cakesGallery').classList.remove('hidden');
