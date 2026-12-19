@@ -421,7 +421,9 @@ batch.set(trackingRef, {
 await batch.commit();
 
 const docRef = orderRef;
-
+const trackingURL =
+  window.location.origin + window.location.pathname +
+  "?track=" + encodeURIComponent(trackingToken);
     const orderText =
       "NEW ORDER - MySurpriseGift.com%0A"+
       "Order ID: "+docRef.id+"%0A"+
