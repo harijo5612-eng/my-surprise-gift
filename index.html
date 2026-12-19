@@ -112,11 +112,36 @@ let cart=JSON.parse(localStorage.getItem('sg_cart')||'[]');
 function save(){localStorage.setItem('sg_cart',JSON.stringify(cart));renderCart()}
 function add(name,price){let x=cart.find(i=>i.name===name);if(x)x.qty++;else cart.push({name,price,qty:1});save()}
 const sweets = [
-{name:'Motichoor Laddu',half:550,full:1000,image:'https://images.unsplash.com/photo-1605197161470-5d5a7e5f5e7b'},
-{name:'Mysore Pak',half:550,full:1000,image:'https://images.unsplash.com/photo-1601050690597-df0568f70950'},
-{name:'Soan Papdi',half:580,full:1060,image:'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398'},
-{name:'Kaju Katli',half:900,full:1700,image:'https://images.unsplash.com/photo-1605197161470-5d5a7e5f5e7b'},
-{name:'Kaju Pista',half:1050,full:2000,image:'https://images.unsplash.com/photo-1601050690597-df0568f70950'}
+{
+ name:'Motichoor Laddu',
+ half:550,
+ full:1000,
+ image:'https://commons.wikimedia.org/wiki/Special:FilePath/Motichoor_ladoo.JPG'
+},
+{
+ name:'Mysore Pak',
+ half:550,
+ full:1000,
+ image:'https://karnatakatourism.org/wp-content/uploads/2021/03/mysur-pak.jpg'
+},
+{
+ name:'Soan Papdi',
+ half:580,
+ full:1060,
+ image:'https://commons.wikimedia.org/wiki/Special:FilePath/Soan_sohan_papdi_India_Festive_Sweets.jpg'
+},
+{
+ name:'Kaju Katli',
+ half:900,
+ full:1700,
+ image:'https://static.gamberorosso.it/2024/12/kaju-katli.jpg'
+},
+{
+ name:'Kaju Pista',
+ half:1050,
+ full:2000,
+ image:'https://thebaklavabox.com/cdn/shop/products/kaju-pista-roll-189453.jpg?v=1745425357'
+}
 ];
 
 function openSweetsGallery(){
