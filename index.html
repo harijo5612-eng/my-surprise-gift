@@ -603,10 +603,34 @@ function setMinimumDate(){
     .toISOString().split("T")[0];
   document.getElementById("date").min=localDate;
 }
+async function showTrackingPage() {
+  const token = new URLSearchParams(window.location.search).get("track");
+  if (!token) return;
 
+  document.getElementById("trackingPage").classList.remove("hidden");
+  document.getElementById("trackingOrderStatus").textContent = "Loading...";
+
+  try {
+    const doc = await db.collection("tracking").doc(token).get();
+
+    if (!doc.exists) {
+      document.getElementById("trackingOrderStatus").textContent =
+        "Tracking link invalid or unavailable.";
+      return;
+    }
+
+    document.getElementById("trackingOrderStatus").textContent =
+      "Order Status: " + doc.data().status;
+
+  } catch (error) {
+    document.getElementById("trackingOrderStatus").textContent =
+      "Unable to load status. Please try again.";
+  }
+}
 renderCards();
 renderCart();
 setMinimumDate();
+showTrackingPage();
 </script>
 
 </body>
