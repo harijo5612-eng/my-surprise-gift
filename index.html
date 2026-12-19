@@ -276,7 +276,15 @@ function renderCards(){
  </article>`;
   }
   if(p.cat==='Sweets'){
-   return `<article class="item">
+  if(p.cat==='Bouquet'){
+ return `<article class="item">
+  <div class="emoji">💐🍫</div>
+  <h3>Flower & Chocolate Bouquet</h3>
+  <p class="small">Multiple Designs Available</p>
+  <button class="btn" onclick="openBouquetGallery()">View Bouquet</button>
+ </article>`;
+}
+  return `<article class="item">
     <div class="emoji">🍬</div>
     <h3>Sweets</h3>
     <p class="small">5 வகையான இந்திய இனிப்புகள்</p>
