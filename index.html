@@ -140,16 +140,33 @@ async function renderOrders(){
   try {
     const a = await getOrders();
     document.getElementById('orderCount').textContent = 'Orders: ' + a.length;
+
+    const statuses = [
+      'New Order',
+      'Payment Verified',
+      'Admin Approval Pending',
+      'Order Confirmed',
+      'Vendor Assigned',
+      'Out for Delivery',
+      'Delivered',
+      'Cancelled'
+    ];
+
     document.getElementById('ordersTable').innerHTML = a.length
       ? '<table><tr><th>Name</th><th>Items</th><th>Total</th><th>Status</th></tr>' +
         a.map(o => `<tr>
           <td>${o.customer || ''}</td>
           <td>${(o.items || []).map(x => `${x.name} x ${x.qty}`).join(', ')}</td>
           <td>₹${o.total || 0}</td>
-          <td>${o.status || ''}</td>
+          <td>
+            <select onchange="setStatus('${o.id}',this.value)">
+              ${statuses.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
         </tr>`).join('') +
         '</table>'
       : 'இன்னும் orders இல்லை.';
+
   } catch(error) {
     document.getElementById('ordersTable').textContent = error.message;
   }
