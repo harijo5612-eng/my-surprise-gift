@@ -306,10 +306,9 @@ async function login(){
     const result = await auth.signInWithEmailAndPassword(email,password);
 
     if(result.user.uid !== ADMIN_UID){
-      await auth.signOut();
-      msg.textContent = "இந்த account-க்கு Admin அனுமதி இல்லை.";
-      return;
-    }
+  msg.textContent = "UID mismatch. Firebase UID: " + result.user.uid;
+  return;
+}
 
     msg.textContent = "Login successful.";
   }catch(error){
