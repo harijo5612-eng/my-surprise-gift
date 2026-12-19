@@ -153,18 +153,25 @@ async function renderOrders(){
     ];
 
     document.getElementById('ordersTable').innerHTML = a.length
-      ? '<table><tr><th>Name</th><th>Items</th><th>Total</th><th>Status</th></tr>' +
-        a.map(o => `<tr>
-          <td>${o.customer || ''}</td>
-          <td>${(o.items || []).map(x => `${x.name} x ${x.qty}`).join(', ')}</td>
-          <td>₹${o.total || 0}</td>
-          <td>
-            <select onchange="setStatus('${o.id}',this.value)">
-              ${statuses.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
-            </select>
-          </td>
-        </tr>`).join('') +
-        '</table>'
+      ? a.map(o => `
+        <div class="panel">
+          <h3>Order ID: ${o.id}</h3>
+          <p><b>Customer:</b> ${o.customer || ''}</p>
+          <p><b>Phone:</b> ${o.phone || ''}</p>
+          <p><b>Recipient:</b> ${o.recipient || ''}</p>
+          <p><b>Recipient Phone:</b> ${o.recipientPhone || ''}</p>
+          <p><b>Address:</b> ${o.address || ''}</p>
+          <p><b>Delivery Date:</b> ${o.deliveryDate || ''}</p>
+          <p><b>Delivery Time:</b> ${o.deliveryTime || ''}</p>
+          <p><b>Items:</b> ${(o.items || []).map(x => `${x.name} x ${x.qty}`).join(', ')}</p>
+          <p><b>Total:</b> ₹${o.total || 0}</p>
+          <p><b>Message:</b> ${o.message || ''}</p>
+          <label>Order Status</label>
+          <select onchange="setStatus('${o.id}',this.value)">
+            ${statuses.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+        </div>
+      `).join('')
       : 'இன்னும் orders இல்லை.';
 
   } catch(error) {
