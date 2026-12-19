@@ -543,6 +543,42 @@ function renderOrders(){
 
 async function setStatus(id,status){
   const user = auth.currentUser;
+
+  if(!user || user.uid !== ADMIN_UID){
+    alert("Admin login தேவை.");
+    return;
+  }
+
+  const order = allOrders.find(o=>o.id===id);
+
+  try{
+    const batch = db.batch();
+
+    batch.update(db.collection("orders").doc(id), {
+      status: status,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    if(order && order.trackingToken){
+      batch.update(db.collection("tracking").doc(order.trackingToken), {
+        status: status,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    await batch.commit();
+
+    if(order) order.status=status;
+
+    alert("Order status updated!");
+    renderOrders();
+
+  }catch(error){
+    alert("Status update error: "+error.message);
+    loadOrders();
+  }
+}
+  const user = auth.currentUser;
   if(!user || user.uid !== ADMIN_UID){
     alert("Admin login தேவை.");
     return;
