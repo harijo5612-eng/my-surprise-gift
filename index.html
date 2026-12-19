@@ -205,6 +205,14 @@ function addSweet(name,weight,price){
 }
 function renderCards(){
  document.getElementById('products').innerHTML=products.map(p=>{
+  if(p.cat==='Cakes'){
+ return `<article class="item">
+ <div class="emoji">🎂</div>
+ <h3>Cakes</h3>
+ <p class="small">6 வகையான Cake Flavours</p>
+ <button class="btn" onclick="openCakesGallery()">View Cakes</button>
+ </article>`;
+  }
   if(p.cat==='Sweets'){
    return `<article class="item">
     <div class="emoji">🍬</div>
