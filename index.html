@@ -163,7 +163,7 @@ batch.set(trackingRef, {
 });
 
 await batch.commit();
-let msg=`New MySurpriseGift.com Order%0ACustomer: ${encodeURIComponent(order.customer)}%0ACustomer Phone: ${encodeURIComponent(order.phone)}%0AOrder From: ${encodeURIComponent(order.origin)}%0ARecipient: ${encodeURIComponent(order.recipient)}%0ARecipient Phone: ${encodeURIComponent(order.recipientPhone)}%0AAddress: ${encodeURIComponent(order.address)}%0ADelivery: ${encodeURIComponent(order.date+' / '+order.time)}%0AItems: ${encodeURIComponent(order.items)}%0ATotal: ₹${order.total}%0AMessage: ${encodeURIComponent(order.message)}`;
+let msg=`New MySurpriseGift.com Order%0ACustomer: ${encodeURIComponent(order.customer)}%0ACustomer Phone: ${encodeURIComponent(order.phone)}%0AOrder From: ${encodeURIComponent(order.origin)}%0ARecipient: ${encodeURIComponent(order.recipient)}%0ARecipient Phone: ${encodeURIComponent(order.recipientPhone)}%0AAddress: ${encodeURIComponent(order.address)}%0ADelivery: ${encodeURIComponent(order.deliveryDate+' / '+order.deliveryTime)}%0AItems: ${encodeURIComponent(order.items)}%0ATotal: ₹${order.total}%0AMessage: ${encodeURIComponent(order.message)}`;
 if(WA_NUMBER.includes('X')){alert('Website demo: முதலில் MySurpriseGift-க்கான தனி WhatsApp number சேர்க்க வேண்டும். இந்த order இந்த browser-ல் demo-வாக மட்டும் சேமிக்கப்படும்.');return}window.open('https://wa.me/'+WA_NUMBER+'?text='+msg,'_blank');cart=[];save();e.target.reset();alert('WhatsApp திறக்கப்படும். Send அழுத்தி order அனுப்புங்கள்.')});
 document.getElementById('date').min=new Date().toISOString().split('T')[0];
 renderCards();renderCart();
