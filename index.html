@@ -124,7 +124,29 @@ const cakes = [
 {name:'Red Velvet',half:900,full:1600,image:'IMAGE_URL'},
 {name:'Pineapple Cake',half:650,full:1100,image:'IMAGE_URL'}
 ];
+function openCakesGallery(){
+ document.getElementById('cakesGallery').classList.remove('hidden');
+ document.getElementById('cakesGrid').innerHTML=cakes.map(c=>`
+ <article class="sweet-card">
+ <img src="${c.image}" alt="${c.name}" loading="lazy">
+ <h3>${c.name}</h3>
+ <p>½ KG – ₹${c.half}</p>
+ <button class="btn" onclick="addCake('${c.name}','½ KG',${c.half})">½ KG Add</button>
+ <p>1 KG – ₹${c.full}</p>
+ <button class="btn" onclick="addCake('${c.name}','1 KG',${c.full})">1 KG Add</button>
+ </article>
+ `).join('');
+ document.getElementById('cakesGallery').scrollIntoView({behavior:'smooth'});
+}
 
+function closeCakesGallery(){
+ document.getElementById('cakesGallery').classList.add('hidden');
+}
+
+function addCake(name,weight,price){
+ add(name+' - '+weight,price);
+ alert(name+' '+weight+' added to Cart!');
+}
 const sweets = [
 {
  name:'Motichoor Laddu',
