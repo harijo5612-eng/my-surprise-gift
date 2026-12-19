@@ -154,7 +154,19 @@ async function renderOrders(){
     document.getElementById('ordersTable').textContent = error.message;
   }
 }
-function setStatus(id,status){let a=getOrders();let o=a.find(x=>x.id===id);if(o)o.status=status;localStorage.setItem('sg_orders',JSON.stringify(a))}
+async function setStatus(id, status) {
+  try {
+    await db.collection('orders').doc(id).update({
+      status: status,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    await renderOrders();
+    alert('Order status updated successfully.');
+  } catch (error) {
+    alert('Status update failed: ' + error.message);
+  }
+}
 function exportOrders(){let a=getOrders();let csv='Name,Phone,Items,Total,Status\\n'+a.map(o=>[o.customer,o.phone,o.items,o.total,o.status].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\\n');let b=new Blob([csv],{type:'text/csv'});let u=URL.createObjectURL(b);let x=document.createElement('a');x.href=u;x.download='gift-store-orders.csv';x.click();URL.revokeObjectURL(u)}
 document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();if(!cart.length){alert('முதலில் Cart-ல் பொருட்களை சேர்க்கவும்.');return}
 let order = {
