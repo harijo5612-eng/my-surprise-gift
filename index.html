@@ -122,7 +122,20 @@ auth.onAuthStateChanged(user=>{
  if(allowed) renderOrders();
  if(user && !allowed) auth.signOut();
 });
-function getOrders(){return JSON.parse(localStorage.getItem('sg_orders')||'[]')}
+let ordersCache = [];
+
+async function getOrders(){
+  const snapshot = await db.collection('orders')
+    .orderBy('createdAt','desc')
+    .get();
+
+  ordersCache = snapshot.docs.map(doc => ({
+    id: doc.id,
+    ...doc.data()
+  }));
+
+  return ordersCache;
+}
 function renderOrders(){let a=getOrders();document.getElementById('orderCount').textContent='Orders: '+a.length;document.getElementById('ordersTable').innerHTML=a.length?'<table><tr><th>Name</th><th>Items</th><th>Total</th><th>Status</th></tr>'+a.map(o=>`<tr><td>${o.customer}</td><td>${o.items}</td><td>₹${o.total}</td><td><select onchange="setStatus(${o.id},this.value)"><option ${o.status==='Pending'?'selected':''}>Pending</option><option ${o.status==='Confirmed'?'selected':''}>Confirmed</option><option ${o.status==='Delivered'?'selected':''}>Delivered</option></select></td></tr>`).join('')+'</table>':'இன்னும் orders இல்லை.'}
 function setStatus(id,status){let a=getOrders();let o=a.find(x=>x.id===id);if(o)o.status=status;localStorage.setItem('sg_orders',JSON.stringify(a))}
 function exportOrders(){let a=getOrders();let csv='Name,Phone,Items,Total,Status\\n'+a.map(o=>[o.customer,o.phone,o.items,o.total,o.status].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\\n');let b=new Blob([csv],{type:'text/csv'});let u=URL.createObjectURL(b);let x=document.createElement('a');x.href=u;x.download='gift-store-orders.csv';x.click();URL.revokeObjectURL(u)}
