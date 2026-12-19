@@ -320,7 +320,23 @@ function renderCards(){
         <button class="btn" onclick="openBouquetGallery()">View Bouquet</button>
       </article>`;
     }
+    if(p.cat === 'Fruits'){
+      return `<article class="item">
+        <div class="emoji">🍎</div>
+        <h3>Fruit Basket</h3>
+        <p class="small">Different Fruit Basket Designs</p>
+        <button class="btn" onclick="openFruitGallery()">View Fruit Basket</button>
+      </article>`;
+    }
 
+    if(p.cat === 'DryFruits'){
+      return `<article class="item">
+        <div class="emoji">🥜</div>
+        <h3>Dry Fruits & Nuts</h3>
+        <p class="small">Different Dry Fruits & Nuts</p>
+        <button class="btn" onclick="openDryFruitGallery()">View Dry Fruits</button>
+      </article>`;
+    }
     return `<article class="item">
       <div class="emoji">${p.emoji}</div>
       <h3>${p.name}</h3>
