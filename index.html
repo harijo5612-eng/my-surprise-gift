@@ -382,6 +382,8 @@ async function submitOrder(event){
     qty:x.qty
   }));
 
+    const trackingToken = generateTrackingToken();
+
   const orderData = {
     customer,
     phone,
@@ -395,6 +397,7 @@ async function submitOrder(event){
     items,
     total,
     status:"New Order",
+    trackingToken,
     createdAt:firebase.firestore.FieldValue.serverTimestamp()
   };
 
