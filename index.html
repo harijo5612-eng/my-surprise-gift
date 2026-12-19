@@ -436,7 +436,8 @@ const trackingURL =
       "Delivery Time: "+encodeURIComponent(deliveryTime)+"%0A"+
       "Items: "+encodeURIComponent(items.map(x=>x.name+" x "+x.qty).join(", "))+"%0A"+
       "Total: Rs."+total+"%0A"+
-      "Message: "+encodeURIComponent(giftMessage);
+      "Message: "+encodeURIComponent(giftMessage)+"%0A"+
+"Customer Tracking Link: "+encodeURIComponent(trackingURL);
 
     cart=[];
     saveCart();
