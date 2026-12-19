@@ -111,6 +111,15 @@ const combos=[
 let cart=JSON.parse(localStorage.getItem('sg_cart')||'[]');
 function save(){localStorage.setItem('sg_cart',JSON.stringify(cart));renderCart()}
 function add(name,price){let x=cart.find(i=>i.name===name);if(x)x.qty++;else cart.push({name,price,qty:1});save()}
+const cakes = [
+{name:'Chocolate Cake',half:800,full:1400,image:'IMAGE_URL'},
+{name:'Black Forest',half:750,full:1300,image:'IMAGE_URL'},
+{name:'White Forest',half:750,full:1300,image:'IMAGE_URL'},
+{name:'Butterscotch',half:700,full:1200,image:'IMAGE_URL'},
+{name:'Red Velvet',half:900,full:1600,image:'IMAGE_URL'},
+{name:'Pineapple Cake',half:650,full:1100,image:'IMAGE_URL'}
+];
+
 const sweets = [
 {
  name:'Motichoor Laddu',
