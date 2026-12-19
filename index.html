@@ -127,7 +127,29 @@ function renderOrders(){let a=getOrders();document.getElementById('orderCount').
 function setStatus(id,status){let a=getOrders();let o=a.find(x=>x.id===id);if(o)o.status=status;localStorage.setItem('sg_orders',JSON.stringify(a))}
 function exportOrders(){let a=getOrders();let csv='Name,Phone,Items,Total,Status\\n'+a.map(o=>[o.customer,o.phone,o.items,o.total,o.status].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\\n');let b=new Blob([csv],{type:'text/csv'});let u=URL.createObjectURL(b);let x=document.createElement('a');x.href=u;x.download='gift-store-orders.csv';x.click();URL.revokeObjectURL(u)}
 document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();if(!cart.length){alert('முதலில் Cart-ல் பொருட்களை சேர்க்கவும்.');return}
-let order={id:Date.now(),customer:customer.value,phone:phone.value,recipient:recipient.value,recipientPhone:recipientPhone.value,origin:origin.value,address:address.value,date:date.value,time:time.value,message:message.value,items:cart.map(x=>x.name+' x'+x.qty).join('; '),total:cart.reduce((s,x)=>s+x.price*x.qty,0),status:'Pending'};
+let order = {
+  customer: document.getElementById('customer').value.trim(),
+  phone: document.getElementById('phone').value.trim(),
+  recipient: document.getElementById('recipient').value.trim(),
+  recipientPhone: document.getElementById('recipientPhone').value.trim(),
+  origin: document.getElementById('origin').value.trim(),
+  address: document.getElementById('address').value.trim(),
+  deliveryDate: document.getElementById('date').value,
+  deliveryTime: document.getElementById('time').value,
+  message: document.getElementById('message').value.trim(),
+  items: cart.map(x => ({
+    name: x.name,
+    price: x.price,
+    qty: x.qty
+  })),
+  total: cart.reduce((s, x) => s + x.price * x.qty, 0),
+  status: 'New Order',
+  trackingToken: Array.from(
+    crypto.getRandomValues(new Uint8Array(16)),
+    b => b.toString(16).padStart(2, '0')
+  ).join(''),
+  createdAt: firebase.firestore.FieldValue.serverTimestamp()
+};
 let a=getOrders();a.push(order);localStorage.setItem('sg_orders',JSON.stringify(a));
 let msg=`New MySurpriseGift.com Order%0ACustomer: ${encodeURIComponent(order.customer)}%0ACustomer Phone: ${encodeURIComponent(order.phone)}%0AOrder From: ${encodeURIComponent(order.origin)}%0ARecipient: ${encodeURIComponent(order.recipient)}%0ARecipient Phone: ${encodeURIComponent(order.recipientPhone)}%0AAddress: ${encodeURIComponent(order.address)}%0ADelivery: ${encodeURIComponent(order.date+' / '+order.time)}%0AItems: ${encodeURIComponent(order.items)}%0ATotal: ₹${order.total}%0AMessage: ${encodeURIComponent(order.message)}`;
 if(WA_NUMBER.includes('X')){alert('Website demo: முதலில் MySurpriseGift-க்கான தனி WhatsApp number சேர்க்க வேண்டும். இந்த order இந்த browser-ல் demo-வாக மட்டும் சேமிக்கப்படும்.');return}window.open('https://wa.me/'+WA_NUMBER+'?text='+msg,'_blank');cart=[];save();e.target.reset();alert('WhatsApp திறக்கப்படும். Send அழுத்தி order அனுப்புங்கள்.')});
