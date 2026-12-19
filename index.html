@@ -406,7 +406,21 @@ async function submitOrder(event){
   message.textContent = "Order சேமிக்கப்படுகிறது...";
 
   try{
-    const docRef = await db.collection("orders").add(orderData);
+    const orderRef = db.collection("orders").doc();
+const trackingRef = db.collection("tracking").doc(trackingToken);
+
+const batch = db.batch();
+
+batch.set(orderRef, orderData);
+
+batch.set(trackingRef, {
+  status: "New Order",
+  createdAt: firebase.firestore.FieldValue.serverTimestamp()
+});
+
+await batch.commit();
+
+const docRef = orderRef;
 
     const orderText =
       "NEW ORDER - MySurpriseGift.com%0A"+
