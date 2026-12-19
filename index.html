@@ -182,6 +182,33 @@ function addCake(name,weight,price){
  add(name+' - '+weight,price);
  alert(name+' '+weight+' added to Cart!');
 }
+const bouquets = [
+ {name:'Ferrero Rocher Bouquet - 8 Pieces',price:599,image:'IMAGE_URL_1'},
+ {name:'Ferrero Rocher Bouquet - 16 Pieces',price:999,image:'IMAGE_URL_2'},
+ {name:'Ferrero Rocher Bouquet - 24 Pieces',price:1499,image:'IMAGE_URL_3'},
+ {name:'Dairy Milk Bouquet - 5 Pieces',price:299,image:'IMAGE_URL_4'},
+ {name:'Dairy Milk Bouquet - 10 Pieces',price:499,image:'IMAGE_URL_5'},
+ {name:'Dairy Milk Bouquet - 15 Pieces',price:699,image:'IMAGE_URL_6'},
+ {name:'Dairy Milk Bouquet - 20 Pieces',price:899,image:'IMAGE_URL_7'},
+ {name:'Dairy Milk Bouquet - 25 Pieces',price:1099,image:'IMAGE_URL_8'}
+];
+
+function openBouquetGallery(){
+ document.getElementById('bouquetGallery').classList.remove('hidden');
+ document.getElementById('bouquetGrid').innerHTML=bouquets.map(b=>`
+ <article class="sweet-card">
+ <img src="${b.image}" alt="${b.name}" loading="lazy">
+ <h3>${b.name}</h3>
+ <p>₹${b.price}</p>
+ <button class="btn" onclick="add('${b.name}',${b.price})">Add to Cart</button>
+ </article>
+ `).join('');
+ document.getElementById('bouquetGallery').scrollIntoView({behavior:'smooth'});
+}
+
+function closeBouquetGallery(){
+ document.getElementById('bouquetGallery').classList.add('hidden');
+}
 const sweets = [
 {
  name:'Motichoor Laddu',
