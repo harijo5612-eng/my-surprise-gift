@@ -180,13 +180,35 @@ async function renderOrders(){
 }
 async function setStatus(id, status) {
   try {
-    await db.collection('orders').doc(id).update({
+    const orderRef = db.collection('orders').doc(id);
+    const orderDoc = await orderRef.get();
+
+    if (!orderDoc.exists) {
+      throw new Error('Order not found');
+    }
+
+    const order = orderDoc.data();
+    const batch = db.batch();
+
+    batch.update(orderRef, {
       status: status,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
+    if (order.trackingToken) {
+      const trackingRef = db.collection('tracking').doc(order.trackingToken);
+
+      batch.set(trackingRef, {
+        status: status,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+    }
+
+    await batch.commit();
+
     await renderOrders();
-    alert('Order status updated successfully.');
+    alert('Order and Tracking Status Updated!');
+
   } catch (error) {
     alert('Status update failed: ' + error.message);
   }
