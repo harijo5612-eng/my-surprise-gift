@@ -267,61 +267,55 @@ function addSweet(name,weight,price){
 }
 
 function renderCards(){
- document.getElementById('products').innerHTML=products.map(p=>{
+  document.getElementById('products').innerHTML = products.map(p => {
 
-  if(p.cat==='Cakes'){
-   return `<article class="item">
-    <div class="emoji">🎂</div>
-    <h3>Cakes</h3>
-    <p class="small">6 வகையான Cake Flavours</p>
-    <button class="btn" onclick="openCakesGallery()">View Cakes</button>
-   </article>`;
-  }
+    if(p.cat === 'Cakes'){
+      return `<article class="item">
+        <div class="emoji">🎂</div>
+        <h3>Cakes</h3>
+        <p class="small">6 வகையான Cake Flavours</p>
+        <button class="btn" onclick="openCakesGallery()">View Cakes</button>
+      </article>`;
+    }
 
-  if(p.cat==='Sweets'){
-   return `<article class="item">
-    <div class="emoji">🍬</div>
-    <h3>Sweets</h3>
-    <p class="small">5 வகையான இந்திய இனிப்புகள்</p>
-    <button class="btn" onclick="openSweetsGallery()">View Sweets</button>
-   </article>`;
-  }
+    if(p.cat === 'Sweets'){
+      return `<article class="item">
+        <div class="emoji">🍬</div>
+        <h3>Sweets</h3>
+        <p class="small">5 வகையான இந்திய இனிப்புகள்</p>
+        <button class="btn" onclick="openSweetsGallery()">View Sweets</button>
+      </article>`;
+    }
 
-  if(p.cat==='Bouquet'){
-   return `<article class="item">
-    <div class="emoji">💐🍫</div>
-    <h3>Flower & Chocolate Bouquet</h3>
-    <p class="small">Multiple Designs Available</p>
-    <button class="btn" onclick="openBouquetGallery()">View Bouquet</button>
-   </article>`;
-  }
- document.getElementById('combosGrid').innerHTML=combos.map(p=>
-  `<article class="item">
-   <div class="emoji">${p.emoji}</div>
-   <h3>${p.name}</h3>
-   <p class="small">${p.desc}</p>
-   <div class="price">₹${p.price}</div>
-   <button class="btn" onclick="add('${p.name}',${p.price})">Add Combo</button>
-  </article>`
- ).join('');
+    if(p.cat === 'Bouquet'){
+      return `<article class="item">
+        <div class="emoji">💐🍫</div>
+        <h3>Flower & Chocolate Bouquet</h3>
+        <p class="small">Multiple Designs Available</p>
+        <button class="btn" onclick="openBouquetGallery()">View Bouquet</button>
+      </article>`;
+    }
+
+    return `<article class="item">
+      <div class="emoji">${p.emoji}</div>
+      <h3>${p.name}</h3>
+      <div class="price">₹${p.price}</div>
+      <button class="btn" onclick="add('${p.name}',${p.price})">Add to Cart</button>
+    </article>`;
+
+  }).join('');
+
+  document.getElementById('combosGrid').innerHTML = combos.map(p =>
+    `<article class="item">
+      <div class="emoji">${p.emoji}</div>
+      <h3>${p.name}</h3>
+      <p class="small">${p.desc}</p>
+      <div class="price">₹${p.price}</div>
+      <button class="btn" onclick="add('${p.name}',${p.price})">Add Combo</button>
+    </article>`
+  ).join('');
 }
-  return `<article class="item">
-   <div class="emoji">${p.emoji}</div>
-   <h3>${p.name}</h3>
-   <div class="price">₹${p.price}</div>
-   <button class="btn" onclick="add('${p.name}',${p.price})">Add to Cart</button>
-  </article>`;
- }).join('');
 
- document.getElementById('combosGrid').innerHTML=combos.map(p=>
-  `<article class="item">
-   <div class="emoji">${p.emoji}</div>
-   <h3>${p.name}</h3>
-   <p class="small">${p.desc}</p>
-   <div class="price">₹${p.price}</div>
-   <button class="btn" onclick="add('${p.name}',${p.price})">Add Combo</button>
-  </article>`
- ).join('');
 }
 function renderCart(){let el=document.getElementById('cartItems');if(!cart.length)el.textContent='Cart காலியாக உள்ளது.';else el.innerHTML=cart.map((x,i)=>`<div class="cartline"><span>${x.name} × ${x.qty}</span><span>₹${x.price*x.qty} <button onclick="removeItem(${i})">✕</button></span></div>`).join('');document.getElementById('total').textContent='Total: ₹'+cart.reduce((s,x)=>s+x.price*x.qty,0)}
 function removeItem(i){cart.splice(i,1);save()}function clearCart(){cart=[];save()}
