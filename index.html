@@ -92,6 +92,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <p class="small">Order அனுப்புவதற்கு முன் WhatsApp திறந்து விவரங்களைச் சரிபார்க்கவும்.</p>
 </form></section></div>
 <section id="payment" class="panel"><h2 class="section" style="margin-top:0">💳 Payment Information</h2><p>At this demo stage, online card / UPI checkout is not connected. First, we will check gift availability and delivery charges, then share the confirmed total and payment instructions directly with you.</p><p class="small">Do not send payment before receiving an order confirmation. A payment gateway can be connected later after the business payment account is ready.</p></section>
+
+<section id="track" class="panel">
+  <h2 class="section" style="margin-top:0">📦 Track My Order</h2>
+  <p>WhatsApp-ல் கிடைத்த Tracking ID-ஐ உள்ளிடுங்கள்.</p>
+  <label>Tracking ID</label>
+  <input id="trackingInput" placeholder="Enter your 32-character Tracking ID">
+  <button class="btn" type="button" onclick="trackOrder()">Track Order</button>
+  <p id="trackingResult" class="small" aria-live="polite"></p>
+</section>
+  
 <section id="admin" class="panel"><h2 class="section" style="margin-top:0">🔐 Admin Dashboard</h2>
 <p class="small">இங்கு MySurpriseGift.com-ல் பெறப்பட்ட அனைத்து ஆர்டர்களையும் நிர்வகிக்கலாம்.</p><div id="adminLogin"><label>Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Firebase password"><button class="btn alt" onclick="login()">Secure Admin Login</button><p id="authMessage" class="small" aria-live="polite"></p></div><div id="adminArea" class="hidden"><div class="row"><span id="adminIdentity" class="small"></span><button class="btn light" onclick="logout()">Logout</button></div><div class="row"><strong id="orderCount">Orders: 0</strong><button class="btn light" onclick="renderOrders()">🔄 Refresh Orders</button><button class="btn light" onclick="exportOrders()">Download CSV</button></div><div id="ordersTable"></div></div></section>
 </main>
