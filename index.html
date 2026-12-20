@@ -344,7 +344,7 @@ function openDryFruitGallery(){
   document.getElementById('dryFruitGrid').innerHTML =
     dryFruitItems.map(p => `
       <article class="sweet-card">
-        <div style="font-size:65px">${p.emoji}</div>
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
         <h3>${p.name}</h3>
         <p>${p.description}</p>
         <p>${p.weight}</p>
