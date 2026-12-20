@@ -314,6 +314,55 @@ function openFruitGallery(){
 function closeFruitGallery(){
   document.getElementById('fruitGallery').classList.add('hidden');
 }
+const dryFruitItems = [
+  {
+    name:'Premium Jar',
+    weight:'250g',
+    price:499,
+    emoji:'🥜',
+    description:'Premium Dry Fruits Jar'
+  },
+  {
+    name:'Royal Gift Box',
+    weight:'500g',
+    price:999,
+    emoji:'🎁',
+    description:'Premium Dry Fruits Gift Box'
+  },
+  {
+    name:'Grand Gift Hamper',
+    weight:'1kg',
+    price:1799,
+    emoji:'💝',
+    description:'Luxury Dry Fruits Gift Hamper'
+  }
+];
+
+function openDryFruitGallery(){
+  document.getElementById('dryFruitGallery').classList.remove('hidden');
+
+  document.getElementById('dryFruitGrid').innerHTML =
+    dryFruitItems.map(p => `
+      <article class="sweet-card">
+        <div style="font-size:65px">${p.emoji}</div>
+        <h3>${p.name}</h3>
+        <p>${p.description}</p>
+        <p>${p.weight}</p>
+        <p><strong>₹${p.price}</strong></p>
+        <button class="btn"
+          onclick="add('${p.name} - ${p.weight}',${p.price})">
+          Add to Cart
+        </button>
+      </article>
+    `).join('');
+
+  document.getElementById('dryFruitGallery')
+    .scrollIntoView({behavior:'smooth'});
+}
+
+function closeDryFruitGallery(){
+  document.getElementById('dryFruitGallery').classList.add('hidden');
+}
 function renderCards(){
   document.getElementById('products').innerHTML = products.map(p => {
 
