@@ -595,8 +595,55 @@ batch.set(trackingRef, {
   createdAt: firebase.firestore.FieldValue.serverTimestamp()
 });
 
+
 await batch.commit();
-let msg=`New MySurpriseGift.com Order%0ACustomer: ${encodeURIComponent(order.customer)}%0ACustomer Phone: ${encodeURIComponent(order.phone)}%0AOrder From: ${encodeURIComponent(order.origin)}%0ARecipient: ${encodeURIComponent(order.recipient)}%0ARecipient Phone: ${encodeURIComponent(order.recipientPhone)}%0AAddress: ${encodeURIComponent(order.address)}%0ADelivery: ${encodeURIComponent(order.deliveryDate+' / '+order.deliveryTime)}%0AItems: ${encodeURIComponent(order.items.map(x => `${x.name} x ${x.qty} - ₹${x.price}`).join(', '))}%0ATotal: ₹${order.total}%0ATracking ID: ${order.trackingToken}%0ATrack Website: https://harijo5612-eng.github.io/my-surprise-gift/%0AMessage: ${encodeURIComponent(order.message)}`;
+
+window.pendingWhatsAppMessage = `New MySurpriseGift.com Order
+Customer: ${order.customer}
+Customer Phone: ${order.phone}
+Order From: ${order.origin}
+Recipient: ${order.recipient}
+Recipient Phone: ${order.recipientPhone}
+Address: ${order.address}
+Delivery: ${order.deliveryDate} / ${order.deliveryTime}
+Items: ${order.items.map(x => `${x.name} x ${x.qty} - ₹${x.price}`).join(', ')}
+Total: ₹${order.total}
+Tracking ID: ${order.trackingToken}
+Track Website: https://harijo5612-eng.github.io/my-surprise-gift/
+Message: ${order.message}`;
+
+document.getElementById('payment').innerHTML = `
+  <h2 class="section">💳 Payment Information</h2>
+  <h3>Order Successfully Placed!</h3>
+  <p>Order Total: ₹${order.total}</p>
+  <p>Payment Status: <strong>Payment Pending</strong></p>
+  <p>We will confirm product availability and delivery charges.
+  Payment instructions will be shared after confirmation.</p>
+  <button class="btn" onclick="sendOrderToWhatsApp()">
+    Continue to WhatsApp
+  </button>
+`;
+
+cart = [];
+save();
+e.target.reset();
+
+document.getElementById('payment').scrollIntoView({
+  behavior: 'smooth'
+});
+});
+
+function sendOrderToWhatsApp() {
+  if (!window.pendingWhatsAppMessage) {
+    alert('Order details கிடைக்கவில்லை.');
+    return;
+  }
+
+  const msg = encodeURIComponent(window.pendingWhatsAppMessage);
+
+  window.open('https://wa.me/' + WA_NUMBER + '?text=' + msg, '_blank');
+}
+
 if(WA_NUMBER.includes('X')){alert('Website demo: முதலில் MySurpriseGift-க்கான தனி WhatsApp number சேர்க்க வேண்டும். இந்த order இந்த browser-ல் demo-வாக மட்டும் சேமிக்கப்படும்.');return}window.open('https://wa.me/'+WA_NUMBER+'?text='+msg,'_blank');cart=[];save();e.target.reset();alert('WhatsApp திறக்கப்படும். Send அழுத்தி order அனுப்புங்கள்.')});
 
 
