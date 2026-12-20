@@ -599,6 +599,35 @@ batch.set(trackingRef, {
 await batch.commit();
 let msg=`New MySurpriseGift.com Order%0ACustomer: ${encodeURIComponent(order.customer)}%0ACustomer Phone: ${encodeURIComponent(order.phone)}%0AOrder From: ${encodeURIComponent(order.origin)}%0ARecipient: ${encodeURIComponent(order.recipient)}%0ARecipient Phone: ${encodeURIComponent(order.recipientPhone)}%0AAddress: ${encodeURIComponent(order.address)}%0ADelivery: ${encodeURIComponent(order.deliveryDate+' / '+order.deliveryTime)}%0AItems: ${encodeURIComponent(order.items.map(x => `${x.name} x ${x.qty} - ₹${x.price}`).join(', '))}%0ATotal: ₹${order.total}%0ATracking ID: ${order.trackingToken}%0ATrack Website: https://harijo5612-eng.github.io/my-surprise-gift/%0AMessage: ${encodeURIComponent(order.message)}`;
 if(WA_NUMBER.includes('X')){alert('Website demo: முதலில் MySurpriseGift-க்கான தனி WhatsApp number சேர்க்க வேண்டும். இந்த order இந்த browser-ல் demo-வாக மட்டும் சேமிக்கப்படும்.');return}window.open('https://wa.me/'+WA_NUMBER+'?text='+msg,'_blank');cart=[];save();e.target.reset();alert('WhatsApp திறக்கப்படும். Send அழுத்தி order அனுப்புங்கள்.')});
+
+async function trackOrder() {
+  const token = document.getElementById('trackingInput').value.trim();
+  const result = document.getElementById('trackingResult');
+
+  if (!/^[a-f0-9]{32}$/i.test(token)) {
+    result.textContent = 'சரியான 32-character Tracking ID உள்ளிடுங்கள்.';
+    return;
+  }
+
+  result.textContent = 'Checking order status...';
+
+  try {
+    const snap = await db.collection('tracking').doc(token).get();
+
+    if (!snap.exists) {
+      result.textContent = 'Tracking ID கிடைக்கவில்லை. மீண்டும் சரிபார்க்கவும்.';
+      return;
+    }
+
+    const data = snap.data();
+    result.textContent = '📦 Order Status: ' + data.status;
+
+  } catch (error) {
+    console.error(error);
+    result.textContent = 'Status பார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+  }
+}
+
 document.getElementById('date').min=new Date().toISOString().split('T')[0];
 renderCards();renderCart();
 </script></body></html>to
