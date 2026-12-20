@@ -561,41 +561,162 @@ async function setStatus(id, status) {
   }
 }
 function exportOrders(){let a=getOrders();let csv='Name,Phone,Items,Total,Status\\n'+a.map(o=>[o.customer,o.phone,o.items,o.total,o.status].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\\n');let b=new Blob([csv],{type:'text/csv'});let u=URL.createObjectURL(b);let x=document.createElement('a');x.href=u;x.download='gift-store-orders.csv';x.click();URL.revokeObjectURL(u)}
-document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();if(!cart.length){alert('முதலில் Cart-ல் பொருட்களை சேர்க்கவும்.');return}
-let order = {
-  customer: document.getElementById('customer').value.trim(),
-  phone: document.getElementById('phone').value.trim(),
-  recipient: document.getElementById('recipient').value.trim(),
-  recipientPhone: document.getElementById('recipientPhone').value.trim(),
-  origin: document.getElementById('origin').value.trim(),
-  address: document.getElementById('address').value.trim(),
-  deliveryDate: document.getElementById('date').value,
-  deliveryTime: document.getElementById('time').value,
-  message: document.getElementById('message').value.trim(),
-  items: cart.map(x => ({
-    name: x.name,
-    price: x.price,
-    qty: x.qty
-  })),
-  total: cart.reduce((s, x) => s + x.price * x.qty, 0),
-  status: 'New Order',
-  trackingToken: Array.from(
-    crypto.getRandomValues(new Uint8Array(16)),
-    b => b.toString(16).padStart(2, '0')
-  ).join(''),
-  createdAt: firebase.firestore.FieldValue.serverTimestamp()
-};
-const batch = db.batch();
 
-const orderRef = db.collection('orders').doc();
-const trackingRef = db.collection('tracking').doc(order.trackingToken);
+document.getElementById('orderForm').addEventListener('submit', async e => {
+  e.preventDefault();
 
-batch.set(orderRef, order);
+  if (!cart.length) {
+    alert('முதலில் Cart-ல் பொருட்களை சேர்க்கவும்.');
+    return;
+  }
 
-batch.set(trackingRef, {
-  status: 'New Order',
-  createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  const order = {
+    customer: document.getElementById('customer').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    recipient: document.getElementById('recipient').value.trim(),
+    recipientPhone: document.getElementById('recipientPhone').value.trim(),
+    origin: document.getElementById('origin').value.trim(),
+    address: document.getElementById('address').value.trim(),
+    deliveryDate: document.getElementById('date').value,
+    deliveryTime: document.getElementById('time').value,
+    message: document.getElementById('message').value.trim(),
+    items: cart.map(x => ({
+      name: x.name,
+      price: x.price,
+      qty: x.qty
+    })),
+    total: cart.reduce((s, x) => s + x.price * x.qty, 0),
+    status: 'New Order',
+    paymentStatus: 'Paid',
+    trackingToken: Array.from(
+      crypto.getRandomValues(new Uint8Array(16)),
+      b => b.toString(16).padStart(2, '0')
+    ).join('')
+  };
+
+  try {
+    const createResponse = await fetch(
+      'https://mysurprisegift-payment.hari-jo-5612.workers.dev/api/create-order',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: order.total * 100 })
+      }
+    );
+
+    const razorOrder = await createResponse.json();
+
+    if (!createResponse.ok || !razorOrder.order_id) {
+      throw new Error(razorOrder.error || 'Payment order creation failed');
+    }
+
+    const options = {
+      key: 'rzp_test_UEDEoHG33xrQfy',
+      amount: razorOrder.amount,
+      currency: 'INR',
+      name: 'MySurpriseGift.com',
+      description: 'Gift Order Payment',
+      order_id: razorOrder.order_id,
+
+      prefill: {
+        name: order.customer,
+        contact: order.phone
+      },
+
+      handler: async function (response) {
+        try {
+          const verifyResponse = await fetch(
+            'https://mysurprisegift-payment.hari-jo-5612.workers.dev/api/verify-payment',
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(response)
+            }
+          );
+
+          const verification = await verifyResponse.json();
+
+          if (!verifyResponse.ok || verification.verified !== true) {
+            alert('Payment verification failed. Order is not confirmed.');
+            return;
+          }
+
+          order.razorpayOrderId = response.razorpay_order_id;
+          order.razorpayPaymentId = response.razorpay_payment_id;
+          order.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+
+          const batch = db.batch();
+          const orderRef = db.collection('orders').doc();
+          const trackingRef = db.collection('tracking').doc(order.trackingToken);
+
+          batch.set(orderRef, order);
+
+          batch.set(trackingRef, {
+            status: 'New Order',
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+
+          await batch.commit();
+
+          window.pendingWhatsAppMessage = `New MySurpriseGift.com Order
+Customer: ${order.customer}
+Customer Phone: ${order.phone}
+Order From: ${order.origin}
+Recipient: ${order.recipient}
+Recipient Phone: ${order.recipientPhone}
+Address: ${order.address}
+Delivery: ${order.deliveryDate} / ${order.deliveryTime}
+Items: ${order.items.map(x => `${x.name} x ${x.qty} - ₹${x.price}`).join(', ')}
+Total: ₹${order.total}
+Payment ID: ${response.razorpay_payment_id}
+Tracking ID: ${order.trackingToken}
+Track Website: https://harijo5612-eng.github.io/my-surprise-gift/
+Message: ${order.message}`;
+
+          document.getElementById('payment').innerHTML = `
+            <h2 class="section">💳 Payment Information</h2>
+            <h3>Payment Successful!</h3>
+            <p>Order Total: ₹${order.total}</p>
+            <p>Payment Status: <strong>Verified</strong></p>
+            <p>Tracking ID: ${order.trackingToken}</p>
+            <button class="btn" onclick="sendOrderToWhatsApp()">
+              Continue to WhatsApp
+            </button>
+          `;
+
+          cart = [];
+          save();
+          e.target.reset();
+
+          document.getElementById('payment').scrollIntoView({
+            behavior: 'smooth'
+          });
+
+        } catch (error) {
+          console.error(error);
+          alert('Payment நடந்திருக்கலாம்; ஆனால் Order save ஆகவில்லை. Payment ID: ' + response.razorpay_payment_id + '. மீண்டும் பணம் செலுத்த வேண்டாம். Admin-ஐ தொடர்பு கொள்ளுங்கள்.');
+        }
+      },
+
+      theme: {
+        color: '#e94f91'
+      }
+    };
+
+    const razorpay = new Razorpay(options);
+
+    razorpay.on('payment.failed', function (response) {
+      alert('Payment Failed: ' + response.error.description);
+    });
+
+    razorpay.open();
+
+  } catch (error) {
+    console.error(error);
+    alert('Payment தொடங்க முடியவில்லை: ' + error.message);
+  }
 });
+
 
 
 await batch.commit();
