@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Send beautiful surprise gifts to Chennai from anywhere in India or around the world. Cakes, flowers, sweets, fruits and gift hampers.">
+<meta name="theme-color" content="#e94f91">
+<title>MySurpriseGift.com | Surprise Gift Delivery in Chennai</title>
+<style>
+:root{--pink:#e94f91;--deep:#a92762;--ink:#43283a;--pale:#fff0f6;--cream:#fffafd;--line:#f2d5e3;--green:#218653;--shadow:0 10px 28px #6b29400e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topbar{background:#8f2858;color:white;text-align:center;padding:8px 12px;font-size:13px}
+header{background:linear-gradient(125deg,#ffe0ed,#fff7fb);padding:24px 16px;text-align:center}
+.brand{font-size:clamp(26px,5vw,38px);font-weight:850;color:#bd2e70;letter-spacing:-.6px}.tagline{margin:6px 0 0}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:#fff;box-shadow:0 3px 15px #49203712;padding:11px}
+nav a{padding:7px 11px;text-decoration:none;color:#9e2c60;font-size:14px;font-weight:700;border-radius:20px}nav a:hover{background:var(--pale)}
+.wrap{width:min(1160px,100%);margin:auto;padding:20px 15px 45px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;padding:clamp(22px,5vw,48px);border-radius:26px;background:linear-gradient(115deg,#f8c5dc,#fff0f6 65%,#fff);overflow:hidden}
+.hero h1{font-size:clamp(28px,5vw,45px);line-height:1.15;margin:0 0 12px;color:#9e285c}.hero p{line-height:1.7;margin:0 0 18px}.hero img{width:100%;height:270px;object-fit:cover;border-radius:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:24px;padding:11px 18px;background:var(--pink);color:white;font-weight:750;text-decoration:none;box-shadow:0 5px 13px #e94f9130}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#fff;color:var(--deep);border:1px solid var(--line);box-shadow:none}.btn.dark{background:#65445a}.btn:disabled{opacity:.45;cursor:not-allowed}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:30px 0 14px}.section-head h2{margin:0;color:#8f2858;font-size:23px}.muted{color:#806b78;font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 17px}.filter{border:1px solid var(--line);background:white;color:#91315e;border-radius:20px;padding:8px 13px;font-weight:650}.filter.active{background:#b83270;color:white;border-color:#b83270}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}.card img{width:100%;height:170px;object-fit:cover;background:#fbe6ef}.cardbody{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}.card h3{font-size:16px;margin:0}.desc{font-size:12px;color:#806b78;line-height:1.45;min-height:30px}.price{font-size:18px;font-weight:850;color:#bd2e70}.price small{font-size:11px;font-weight:500;color:#806b78}.card select{margin-top:2px}.card .btn{margin-top:auto;width:100%;padding:10px}
+select,input,textarea{width:100%;border:1px solid #e5c5d4;border-radius:10px;background:white;padding:11px;color:var(--ink);outline-color:#e94f91}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-top:17px}.panel h2{margin:0 0 13px;color:#8f2858;font-size:21px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:17px}.cart-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:11px 0;border-bottom:1px solid #f4e5ec}.cart-actions{display:flex;align-items:center;gap:6px}.qty{border:1px solid var(--line);border-radius:20px;background:white;padding:4px 9px}.totalrow{display:flex;justify-content:space-between;gap:12px;font-size:18px;font-weight:850;margin-top:15px}
+form .field{margin:10px 0}label{display:block;font-size:13px;font-weight:750;margin-bottom:5px}.hint{font-size:12px;color:#806b78;line-height:1.5}
+.statusline{padding:12px;border-radius:12px;background:#fff4f8;border:1px solid var(--line);margin-top:12px;line-height:1.6;overflow-wrap:anywhere}
+.hidden{display:none!important}.success{color:var(--green);font-weight:700}.error{color:#b42318;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}.step{border-radius:10px;background:#f8edf2;padding:9px 5px;text-align:center;font-size:11px;color:#846b79}.step.done{background:#e3f5eb;color:#176a40;font-weight:750}
+.admin-table-wrap{overflow-x:auto}.admin-order{border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0;background:#fff}.admin-order h3{margin:0 0 8px;color:#8f2858}.admin-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.admin-fields label{font-size:11px}.admin-fields input,.admin-fields textarea{font-size:13px;padding:8px}.admin-fields .wide{grid-column:1/-1}.admin-profit{font-weight:800;color:#176a40}.admin-table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:680px}th,td{text-align:left;padding:9px;border-bottom:1px solid #f0dce5;vertical-align:top}th{background:#fff3f8;color:#8f2858}
+footer{text-align:center;background:#fff0f6;padding:25px 15px;color:#795b6b;font-size:13px}
+.notice{background:#fff8e8;border:1px solid #f2dfad;border-radius:12px;padding:12px;font-size:12px;line-height:1.5}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero img{height:230px}}
+@media(max-width:620px){.admin-fields{grid-template-columns:1fr 1fr}.admin-fields .wide{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card img{height:135px}.cardbody{padding:10px}.card h3{font-size:14px}.two{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}nav{gap:2px}nav a{font-size:12px;padding:7px}.hero img{height:190px}}
+</style>
+</head>
+<body>
+<div class="topbar">🎁 Surprise gift delivery in Chennai · Order from anywhere in the world</div>
+<header><div class="brand">🎁 MySurpriseGift.com</div><p class="tagline">அன்பானவர்களுக்கு அழகான ஆச்சரியங்கள் ❤️</p></header>
+<nav>
+<a href="#shop">Shop</a><a href="#combos">Gift Combos</a><a href="#cart">Cart</a><a href="#order">Place Order</a><a href="#track">Track Order</a><a href="#payment">Payment</a><a href="#admin">Admin</a>
+</nav>
+<main class="wrap">
+<section class="hero">
+<div><h1>Make Every Moment Special!</h1><p>Send love to Chennai from anywhere in India or around the world. Choose a thoughtful gift and surprise someone special.</p><p>🎂 Cakes · 💐 Flowers · 🍬 Sweets · 🍎 Fruits · 🎁 Gift Hampers</p><a class="btn" href="#shop">Explore Gifts</a></div>
+<img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1000&q=85" alt="Beautiful wrapped surprise gift" onerror="this.src='https://placehold.co/900x600/fff0f6/b83270?text=Surprise+Gifts'">
+</section>
+
+<section id="shop">
+<div class="section-head"><h2>Shop by Category</h2><span class="muted">Choose your favourite surprise</span></div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="products"></div>
+</section>
+
+<section id="combos">
+<div class="section-head"><h2>Special Gift Combos</h2><span class="muted">Thoughtfully selected gift combinations</span></div>
+<div class="grid" id="combosGrid"></div>
+</section>
+
+<div class="two">
+<section id="cart" class="panel"><h2>🛒 Your Cart</h2><div id="cartItems">Your cart is empty.</div><div class="totalrow"><span>Subtotal</span><span id="total">₹0</span></div><p class="hint">Delivery charges, if any, will be confirmed before payment.</p><button class="btn secondary" type="button" onclick="clearCart()">Clear Cart</button></section>
+<section id="order" class="panel"><h2>📦 Delivery Details</h2>
+<form id="orderForm">
+<div class="field"><label for="customer">Your Name / உங்கள் பெயர் *</label><input id="customer" required maxlength="80" autocomplete="name"></div>
+<div class="field"><label for="phone">Your Mobile Number *</label><input id="phone" required inputmode="tel" maxlength="16" placeholder="10 digit mobile number"></div>
+<div class="field"><label for="recipient">Recipient Name *</label><input id="recipient" required maxlength="80"></div>
+<div class="field"><label for="recipientPhone">Recipient Mobile Number *</label><input id="recipientPhone" required inputmode="tel" maxlength="16"></div>
+<div class="field"><label for="address">Delivery Address in Chennai *</label><textarea id="address" required rows="3" maxlength="500" placeholder="Door no, street, area, Chennai, PIN code"></textarea></div>
+<div class="field"><label for="origin">Order Placed From (City / Country)</label><input id="origin" maxlength="100" placeholder="Example: Singapore / Coimbatore"></div>
+<div class="field"><label for="date">Delivery Date *</label><input id="date" type="date" required></div>
+<div class="field"><label for="time">Preferred Delivery Time *</label><select id="time"><option>Morning (9 AM - 12 PM)</option><option>Afternoon (12 PM - 4 PM)</option><option>Evening (4 PM - 8 PM)</option></select></div>
+<div class="field"><label for="message">Gift Message (Optional)</label><textarea id="message" rows="2" maxlength="400" placeholder="Write your wishes here"></textarea></div>
+<button class="btn" type="submit" id="submitOrder">Submit Order & Open WhatsApp</button>
+<p class="hint">Order request database-ல் save செய்யப்பட்டு WhatsApp திறக்கும். Availability மற்றும் delivery charge உறுதி செய்த பிறகே payment செய்யவும்.</p>
+<div id="orderMessage" class="statusline hidden" aria-live="polite"></div>
+</form></section>
+</div>
+
+<section id="track" class="panel"><h2>🔎 Track Your Order</h2><p class="hint">Order confirmation-ல் கிடைத்த Tracking ID-ஐ உள்ளிடவும்.</p><div class="two"><div><label for="trackingInput">Tracking ID</label><input id="trackingInput" placeholder="Paste your tracking ID"></div><div style="align-self:end"><button class="btn" type="button" onclick="trackOrder()">Track Order</button></div></div><div id="trackingResult" class="statusline hidden" aria-live="polite"></div></section>
+
+<section id="payment" class="panel"><h2>💳 Payment Information</h2><p>Online card / UPI payment is not enabled yet. We will check product availability, delivery location and delivery charges first. After confirmation, we will share the final amount and payment instructions.</p><div class="notice">Please do not make any payment before we confirm product availability, delivery charges and the final amount. Payment instructions will be shared by MySurpriseGift.com.</div></section>
+
+<section id="admin" class="panel"><h2>🔐 Admin Dashboard</h2><div id="adminLogin"><div class="two"><div><label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Firebase password"></div></div><button class="btn dark" type="button" onclick="login()">Secure Admin Login</button><p id="authMessage" class="hint" aria-live="polite"></p></div>
+<div id="adminArea" class="hidden"><div class="section-head"><span id="adminIdentity" class="muted"></span><div><button class="btn secondary" type="button" onclick="loadOrders()">Refresh</button> <button class="btn secondary" type="button" onclick="logout()">Logout</button></div></div><p id="orderCount" class="success"></p><div id="ordersTable" class="admin-table-wrap"></div></div></section>
+</main>
+<footer><strong>MySurpriseGift.com</strong><br>Made with ❤️ for your special moments<br><span class="hint">Chennai Surprise Gift Delivery · WhatsApp: 09940 44411</span></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+
+/* Firebase project configuration recovered from your previous website file. */
+const firebaseConfig = {
+  apiKey: "AIzaSyA7B3DnzAUtH1IvgmycqtwfUTGHajMqgL4",
+  authDomain: "my-surprise-gift.firebaseapp.com",
+  projectId: "my-surprise-gift",
+  storageBucket: "my-surprise-gift.firebasestorage.app",
+  messagingSenderId: "536354578926",
+  appId: "1:536354578926:web:c410a730c20864a71aeeff"
+};
+const ADMIN_UID = "312dVBotZfbmThyKXzMVWKk3Jto1";
+const WA_NUMBER = "919940444411";
+const firebaseReady = !!(window.firebase && firebaseConfig.apiKey && firebaseConfig.projectId);
+let auth = null, db = null;
+try {
+  if (firebaseReady) {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+  }
+} catch (err) { console.error("Firebase initialization error:", err); }
+
+const img = {
+ cake:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80",
+ chocolateCake:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80",
+ forest:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80",
+ velvet:"https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=700&q=80",
+ sweets:"https://images.unsplash.com/photo-1605197161470-5d2b6f8a4f9a?auto=format&fit=crop&w=700&q=80",
+ laddu:"https://images.unsplash.com/photo-1605197161470-5d2b6f8a4f9a?auto=format&fit=crop&w=700&q=80",
+ kaju:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+ fruits:"https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=700&q=80",
+ fruitbasket:"https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=700&q=80",
+ dryfruit:"https://images.unsplash.com/photo-1599599810694-b5b37304c9e4?auto=format&fit=crop&w=700&q=80",
+ flowers:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=80",
+ bouquet:"https://images.unsplash.com/photo-1520763185298-1b434c919 พ?auto=format&fit=crop&w=700&q=80",
+ choco:"https://images.unsplash.com/photo-1548907040-4d42cfc2a9b0?auto=format&fit=crop&w=700&q=80",
+ teddy:"https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=700&q=80",
+ card:"https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=700&q=80",
+ combo:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=80"
+};
+
+const products = [
+ {id:"cake-choc",name:"Chocolate Cake",category:"Cakes",desc:"Rich chocolate celebration cake",image:img.chocolateCake,variants:[{label:"½ KG",price:800},{label:"1 KG",price:1400}]},
+ {id:"cake-blackforest",name:"Black Forest Cake",category:"Cakes",desc:"Classic Black Forest cake",image:img.forest,variants:[{label:"½ KG",price:750},{label:"1 KG",price:1300}]},
+ {id:"cake-whiteforest",name:"White Forest Cake",category:"Cakes",desc:"Soft cream and fruit cake",image:img.cake,variants:[{label:"½ KG",price:750},{label:"1 KG",price:1300}]},
+ {id:"cake-butterscotch",name:"Butterscotch Cake",category:"Cakes",desc:"Butterscotch celebration cake",image:img.cake,variants:[{label:"½ KG",price:700},{label:"1 KG",price:1200}]},
+ {id:"cake-redvelvet",name:"Red Velvet Cake",category:"Cakes",desc:"Red velvet cream cake",image:img.velvet,variants:[{label:"½ KG",price:900},{label:"1 KG",price:1600}]},
+ {id:"cake-pineapple",name:"Pineapple Cake",category:"Cakes",desc:"Fresh pineapple flavour cake",image:img.cake,variants:[{label:"½ KG",price:650},{label:"1 KG",price:1100}]},
+ {id:"sweet-laddu",name:"Motichoor Laddu",category:"Sweets",desc:"Traditional Indian sweet",image:img.laddu,variants:[{label:"½ KG",price:550},{label:"1 KG",price:1000}]},
+ {id:"sweet-mysore",name:"Mysore Pak",category:"Sweets",desc:"Traditional Mysore Pak",image:img.sweets,variants:[{label:"½ KG",price:550},{label:"1 KG",price:1000}]},
+ {id:"sweet-soan",name:"Soan Papdi",category:"Sweets",desc:"Light flaky sweet box",image:img.sweets,variants:[{label:"½ KG",price:580},{label:"1 KG",price:1060}]},
+ {id:"sweet-kaju",name:"Kaju Katli",category:"Sweets",desc:"Premium cashew sweet",image:img.kaju,variants:[{label:"½ KG",price:900},{label:"1 KG",price:1700}]},
+ {id:"sweet-kajupista",name:"Kaju Pista",category:"Sweets",desc:"Cashew and pista sweet",image:img.kaju,variants:[{label:"½ KG",price:1050},{label:"1 KG",price:2000}]},
+ {id:"fruit-apple",name:"Apple Gift Basket",category:"Fruits",desc:"Fresh apple gift selection",image:img.fruits,variants:[{label:"Standard",price:799}]},
+ {id:"fruit-mixed",name:"Mixed Fruit Basket",category:"Fruits",desc:"Seasonal fresh fruit basket",image:img.fruitbasket,variants:[{label:"Standard",price:999}]},
+ {id:"fruit-premium",name:"Premium Fruit Basket",category:"Fruits",desc:"Premium assorted fruit hamper",image:img.fruits,variants:[{label:"Premium",price:1499}]},
+ {id:"dry-premium",name:"Premium Jar",category:"Dry Fruits",desc:"Premium dry fruits gift jar · 250g",image:img.dryfruit,variants:[{label:"250g",price:499}]},
+ {id:"dry-royal",name:"Royal Gift Box",category:"Dry Fruits",desc:"Assorted dry fruits gift box · 500g",image:img.dryfruit,variants:[{label:"500g",price:999}]},
+ {id:"dry-grand",name:"Grand Gift Hamper",category:"Dry Fruits",desc:"Grand assorted dry fruits hamper · 1kg",image:img.dryfruit,variants:[{label:"1kg",price:1799}]},
+ {id:"flower-rose",name:"Rose Bouquet",category:"Flowers",desc:"Fresh rose bouquet",image:img.flowers,variants:[{label:"Standard",price:499}]},
+ {id:"flower-choco",name:"Flower & Chocolate Bouquet",category:"Flowers",desc:"Flowers arranged with chocolates",image:img.bouquet,variants:[{label:"Price to be confirmed",price:0,unpriced:true}]},
+ {id:"choco-box",name:"Chocolate Box",category:"Chocolates",desc:"Assorted chocolate gift box",image:img.choco,variants:[{label:"Standard",price:349}]},
+ {id:"teddy",name:"Teddy Bear",category:"Gifts",desc:"Cute soft teddy bear gift",image:img.teddy,variants:[{label:"Standard",price:449}]},
+ {id:"card",name:"Greeting Card",category:"Gifts",desc:"A personal note for someone special",image:img.card,variants:[{label:"Standard",price:99}]}
+];
+
+const combos = [
+ {id:"combo-love",name:"Sweet Love Combo",desc:"Flowers + Chocolates",price:999,image:img.combo},
+ {id:"combo-birthday",name:"Birthday Surprise",desc:"Cake + Greeting Card",price:1499,image:img.combo},
+ {id:"combo-fresh",name:"Fresh Delight",desc:"Fruit Basket + Traditional Sweets",price:1099,image:img.fruits},
+ {id:"combo-grand",name:"Grand Surprise",desc:"Cake + Flowers + Chocolates",price:1999,image:img.combo}
+];
+
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("msg_cart_v2") || "[]"); if (!Array.isArray(cart)) cart=[]; } catch(e) { cart=[]; }
+let currentFilter = "All";
+const categories = ["All","Cakes","Sweets","Fruits","Dry Fruits","Flowers","Chocolates","Gifts"];
+
+function safeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN");}
+function saveCart(){localStorage.setItem("msg_cart_v2",JSON.stringify(cart));renderCart();}
+function renderFilters(){document.getElementById("filters").innerHTML=categories.map(c=>`<button class="filter ${currentFilter===c?"active":""}" type="button" onclick="chooseFilter('${c}')">${c}</button>`).join("");}
+function chooseFilter(c){currentFilter=c;renderFilters();renderProducts();}
+function renderProducts(){
+ const list=products.filter(p=>currentFilter==="All"||p.category===currentFilter);
+ document.getElementById("products").innerHTML=list.map(p=>{
+  const options=p.variants.map((v,i)=>`<option value="${i}">${safeText(v.label)}${v.price?` — ${money(v.price)}`:""}</option>`).join("");
+  const v=p.variants[0];
+  return `<article class="card"><img src="${p.image}" alt="${safeText(p.name)}" loading="lazy" onerror="this.src='https://placehold.co/700x500/fff0f6/b83270?text=Gift+Product'"><div class="cardbody"><h3>${safeText(p.name)}</h3><div class="desc">${safeText(p.desc)}</div><select id="variant-${p.id}" aria-label="${safeText(p.name)} option">${options}</select><div class="price" id="price-${p.id}">${v.price?money(v.price):"Price on request"}</div><button class="btn" type="button" ${v.unpriced?"disabled":""} onclick="addProduct('${p.id}')">${v.unpriced?"Price to be confirmed":"Add to Cart"}</button></div></article>`;
+ }).join("");
+ list.forEach(p=>{const el=document.getElementById("variant-"+p.id);if(el)el.addEventListener("change",()=>{const v=p.variants[Number(el.value)];document.getElementById("price-"+p.id).textContent=v.price?money(v.price):"Price on request";const b=el.parentElement.querySelector("button");b.disabled=!!v.unpriced;b.textContent=v.unpriced?"Price to be confirmed":"Add to Cart";});});
+}
+function renderCombos(){document.getElementById("combosGrid").innerHTML=combos.map(c=>`<article class="card"><img src="${c.image}" alt="${safeText(c.name)}" loading="lazy" onerror="this.src='https://placehold.co/700x500/fff0f6/b83270?text=Gift+Combo'"><div class="cardbody"><h3>${safeText(c.name)}</h3><div class="desc">${safeText(c.desc)}</div><div class="price">${money(c.price)}</div><button class="btn" type="button" onclick="addCombo('${c.id}')">Add Combo</button></div></article>`).join("");}
+function addProduct(id){const p=products.find(x=>x.id===id);if(!p)return;const sel=document.getElementById("variant-"+id);const v=p.variants[Number(sel.value)];if(!v||!v.price){alert("இந்த product-ன் விலை உறுதி செய்யப்பட்ட பிறகு order செய்யலாம்.");return;}addToCart({key:p.id+"-"+v.label,name:p.name+" ("+v.label+")",price:v.price});}
+function addCombo(id){const c=combos.find(x=>x.id===id);if(c)addToCart({key:c.id,name:c.name,price:c.price});}
+function addToCart(item){const old=cart.find(x=>x.key===item.key);if(old)old.qty++;else cart.push({...item,qty:1});saveCart();document.getElementById("cart").scrollIntoView({behavior:"smooth",block:"center"});}
+function changeQty(i,d){if(!cart[i])return;cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);saveCart();}
+function removeCartItem(i){cart.splice(i,1);saveCart();}
+function clearCart(){cart=[];saveCart();}
+function cartTotal(){return cart.reduce((s,x)=>s+(Number(x.price)||0)*(Number(x.qty)||0),0);}
+function renderCart(){const el=document.getElementById("cartItems");if(!cart.length)el.innerHTML='<p class="muted">Your cart is empty. Shop and add a gift.</p>';else el.innerHTML=cart.map((x,i)=>`<div class="cart-row"><div><strong>${safeText(x.name)}</strong><div class="muted">${money(x.price)} each</div></div><div class="cart-actions"><button class="qty" type="button" onclick="changeQty(${i},-1)">−</button><strong>${x.qty}</strong><button class="qty" type="button" onclick="changeQty(${i},1)">+</button><button class="qty" type="button" aria-label="Remove" onclick="removeCartItem(${i})">✕</button></div></div>`).join("");document.getElementById("total").textContent=money(cartTotal());}
+
+function makeToken(){const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");}
+function setOrderMessage(msg,kind){const el=document.getElementById("orderMessage");el.classList.remove("hidden","success","error");el.classList.add(kind||"");el.textContent=msg;}
+function formValue(id){return document.getElementById(id).value.trim();}
+
+document.getElementById("orderForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ if(!cart.length){setOrderMessage("முதலில் Cart-ல் gift சேர்க்கவும்.","error");return;}
+ const date=formValue("date");
+ if(date && date<new Date().toISOString().slice(0,10)){
+  setOrderMessage("கடந்த தேதியைத் தேர்வு செய்ய முடியாது.","error");return;
+ }
+ const submit=document.getElementById("submitOrder");
+ submit.disabled=true;submit.textContent="Submitting...";
+ const token=makeToken();
+ const order={
+  customer:formValue("customer"),phone:formValue("phone"),
+  recipient:formValue("recipient"),recipientPhone:formValue("recipientPhone"),
+  origin:formValue("origin"),address:formValue("address"),
+  deliveryDate:date,deliveryTime:formValue("time"),message:formValue("message"),
+  items:cart.map(x=>({name:x.name,price:Number(x.price),qty:Number(x.qty)})),
+  total:cartTotal(),
+  finalAmount:cartTotal(),
+  status:"New Order",
+  paymentStatus:"Not Paid",
+  trackingToken:token,
+  createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ };
+ let saved=false,orderId="";
+ try{
+  if(!db)throw new Error("Firebase is not initialized");
+  const batch=db.batch();
+  const orderRef=db.collection("orders").doc();
+  const trackingRef=db.collection("tracking").doc(token);
+  orderId=orderRef.id;
+  // Private customer/order details go in orders; public tracking doc contains status only.
+  batch.set(orderRef,order);
+  batch.set(trackingRef,{
+   status:"New Order",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  await batch.commit();
+  saved=true;
+ }catch(err){console.error("Order save failed:",err);}
+ const itemLines=order.items.map(x=>`${x.name} x ${x.qty} - ${money(x.price*x.qty)}`).join("\n");
+ const waText=[
+  "New MySurpriseGift.com Order Request",
+  "Order ID: "+(orderId||"Not generated"),
+  "Tracking ID: "+token,
+  "Customer: "+order.customer,
+  "Customer Phone: "+order.phone,
+  "Order From: "+(order.origin||"Not provided"),
+  "Recipient: "+order.recipient,
+  "Recipient Phone: "+order.recipientPhone,
+  "Delivery Address: "+order.address,
+  "Delivery Date: "+order.deliveryDate,
+  "Preferred Time: "+order.deliveryTime,
+  "Items:\n"+itemLines,
+  "Product Subtotal: "+money(order.total),
+  "Delivery charge: To be confirmed",
+  "Payment: Not collected",
+  "Gift Message: "+(order.message||"None"),
+  "Database Save: "+(saved?"SUCCESS":"FAILED - verify before proceeding")
+ ].join("\n");
+ setOrderMessage(
+  saved
+   ?"Order request received. Availability and delivery charges will be confirmed before payment. Your Tracking ID: "+token
+   :"Order could not be saved. Please contact us on WhatsApp and verify before assuming the order is placed.",
+  saved?"success":"error"
+ );
+ const waUrl="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(waText);
+ window.open(waUrl,"_blank");
+ if(saved){cart=[];saveCart();this.reset();}
+ submit.disabled=false;submit.textContent="Submit Order & Open WhatsApp";
+});
+
+const PUBLIC_STATUSES = [
+ "New Order","Availability Check","Delivery Charge Confirmed","Awaiting Payment",
+ "Payment Verified","Order Confirmed","Purchase in Progress","Purchased",
+ "Packing","Delivery Booked","Out for Delivery","Delivered"
+];
+const TERMINAL_STATUSES = ["Cancelled","Refund Pending","Refunded","Payment Failed"];
+
+async function trackOrder(){
+ const token=formValue("trackingInput");
+ const out=document.getElementById("trackingResult");
+ out.classList.remove("hidden","success","error");
+ out.textContent="Checking tracking status...";
+ if(!token){out.classList.add("error");out.textContent="Please enter your Tracking ID.";return;}
+ try{
+  if(!db)throw new Error("Firestore unavailable");
+  const snap=await db.collection("tracking").doc(token).get();
+  if(!snap.exists){out.classList.add("error");out.textContent="Tracking ID not found. Please check the ID.";return;}
+  const data=snap.data()||{};
+  const status=String(data.status||"New Order");
+  const isTerminal=TERMINAL_STATUSES.includes(status);
+  const idx=PUBLIC_STATUSES.indexOf(status);
+  const progress=PUBLIC_STATUSES.map((name,i)=>
+   `<div class="step ${idx>=i && !isTerminal?"done":""}">${safeText(name)}</div>`
+  ).join("");
+  out.classList.add("success");
+  out.innerHTML=`<strong>MySurpriseGift.com Order Status: ${safeText(status)}</strong>
+   <p class="hint">Your order is being handled by MySurpriseGift.com. Shop and purchasing details are kept private.</p>
+   ${isTerminal?`<p><strong>${safeText(status)}</strong></p>`:`<div class="steps">${progress}</div>`}
+   <p class="hint">For help, contact WhatsApp: 09940 44411.</p>`;
+ }catch(err){
+  console.error(err);out.classList.add("error");
+  out.textContent="Unable to check tracking. Firestore tracking read permission or internet connection needs checking.";
+ }
+}
+
+async function login(){
+ const email=formValue("adminEmail"),password=document.getElementById("adminPassword").value,msg=document.getElementById("authMessage");
+ msg.textContent="Checking login...";
+ try{
+  if(!auth)throw new Error("Firebase Authentication is not initialized");
+  const cred=await auth.signInWithEmailAndPassword(email,password);
+  if(cred.user.uid!==ADMIN_UID){await auth.signOut();msg.textContent="இந்த கணக்கிற்கு Admin அனுமதி இல்லை.";return;}
+  msg.textContent="Admin login successful.";
+ }catch(err){msg.textContent="Login failed: "+(err.code||err.message||"Unknown error");}
+}
+async function logout(){if(auth)await auth.signOut();}
+if(auth)auth.onAuthStateChanged(user=>{
+ const allowed=!!user&&user.uid===ADMIN_UID;
+ document.getElementById("adminLogin").classList.toggle("hidden",allowed);
+ document.getElementById("adminArea").classList.toggle("hidden",!allowed);
+ document.getElementById("adminIdentity").textContent=allowed?"Logged in: "+user.email:"";
+ if(allowed)loadOrders();
+ if(user&&!allowed)auth.signOut();
+});
+
+function adminOrderCard(doc){
+ const o=doc.data()||{};
+ const orderId=doc.id;
+ const token=String(o.trackingToken||"");
+ const statuses=[...PUBLIC_STATUSES,...TERMINAL_STATUSES];
+ const items=Array.isArray(o.items)?o.items.map(x=>`${safeText(x.name)} x${Number(x.qty)||0}`).join(", "):safeText(o.items||"");
+ const purchaseCost=Number(o.purchaseCost||0);
+ const packagingCost=Number(o.packagingCost||0);
+ const deliveryCost=Number(o.deliveryCost||0);
+ const gatewayFee=Number(o.gatewayFee||0);
+ const otherCost=Number(o.otherCost||0);
+ const profit=Number(o.finalAmount??o.total??0)-purchaseCost-packagingCost-deliveryCost-gatewayFee-otherCost;
+ return `<article class="admin-order">
+  <h3>Order ${safeText(orderId)}</h3>
+  <p><strong>Customer:</strong> ${safeText(o.customer||"")} · ${safeText(o.phone||"")}<br>
+  <strong>Recipient:</strong> ${safeText(o.recipient||"")} · ${safeText(o.recipientPhone||"")}<br>
+  <strong>Delivery address:</strong> ${safeText(o.address||"")}<br>
+  <strong>Date / Time:</strong> ${safeText(o.deliveryDate||"")} · ${safeText(o.deliveryTime||"")}<br>
+  <strong>Items:</strong> ${items}<br>
+  <strong>Customer subtotal:</strong> ${money(o.total)} · <strong>Payment:</strong> ${safeText(o.paymentStatus||"Not Paid")}</p>
+  <div class="field"><label>Status (customer can see this)</label>
+   <select id="status-${safeText(orderId)}">${statuses.map(st=>`<option value="${safeText(st)}" ${o.status===st?"selected":""}>${safeText(st)}</option>`).join("")}</select>
+   <button class="btn secondary" type="button" onclick="updateStatus('${safeText(orderId)}','${safeText(token)}')">Update Status</button>
+  </div>
+  <details>
+   <summary><strong>Admin Only – Purchase, Delivery & Profit Details</strong></summary>
+   <p class="hint">இந்த விவரங்கள் Admin dashboard-ல் மட்டும். Customer tracking-ல் காட்டப்படாது.</p>
+   <div class="admin-fields">
+    <div><label>Purchase Shop (private)</label><input id="shop-${safeText(orderId)}" value="${safeText(o.purchaseShop||"")}" maxlength="120"></div>
+    <div><label>Purchase Cost (₹)</label><input id="purchase-${safeText(orderId)}" type="number" min="0" step="0.01" value="${purchaseCost||""}"></div>
+    <div><label>Packaging Cost (₹)</label><input id="packaging-${safeText(orderId)}" type="number" min="0" step="0.01" value="${packagingCost||""}"></div>
+    <div><label>Delivery Partner (private)</label><input id="partner-${safeText(orderId)}" value="${safeText(o.deliveryPartnerName||"")}" maxlength="120"></div>
+    <div><label>Partner Phone (private)</label><input id="partnerphone-${safeText(orderId)}" value="${safeText(o.deliveryPartnerPhone||"")}" maxlength="20"></div>
+    <div><label>Delivery Cost (₹)</label><input id="delivery-${safeText(orderId)}" type="number" min="0" step="0.01" value="${deliveryCost||""}"></div>
+    <div><label>Payment Gateway Fee (₹)</label><input id="gateway-${safeText(orderId)}" type="number" min="0" step="0.01" value="${gatewayFee||""}"></div>
+    <div><label>Other Expense (₹)</label><input id="other-${safeText(orderId)}" type="number" min="0" step="0.01" value="${otherCost||""}"></div>
+    <div><label>Final Customer Amount (₹)</label><input id="final-${safeText(orderId)}" type="number" min="0" step="0.01" value="${Number(o.finalAmount||o.total||0)}"></div>
+    <div class="wide"><label>Internal Notes / Receipt Reference (private)</label><textarea id="notes-${safeText(orderId)}" rows="2" maxlength="1000">${safeText(o.internalNotes||"")}</textarea></div>
+   </div>
+   <p class="admin-profit">Estimated Profit: ${money(profit)}</p>
+   <button class="btn" type="button" onclick="saveAdminDetails('${safeText(orderId)}')">Save Admin Details</button>
+  </details>
+ </article>`;
+}
+
+async function loadOrders(){
+ const area=document.getElementById("ordersTable");
+ area.textContent="Loading orders...";
+ try{
+  if(!db)throw new Error("Firestore unavailable");
+  const snap=await db.collection("orders").orderBy("createdAt","desc").limit(100).get();
+  document.getElementById("orderCount").textContent="Orders: "+snap.size;
+  if(snap.empty){area.textContent="No orders yet.";return;}
+  area.innerHTML=snap.docs.map(adminOrderCard).join("");
+ }catch(err){
+  console.error(err);
+  area.textContent="Could not load orders. Check Firestore rules and connection.";
+ }
+}
+
+async function updateStatus(orderId,token){
+ const status=document.getElementById("status-"+orderId).value;
+ try{
+  if(!db)throw new Error("Firestore unavailable");
+  const batch=db.batch();
+  batch.update(db.collection("orders").doc(orderId),{
+   status:status,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  // Public tracking contains status only; never write shop/vendor/cost/partner data here.
+  if(token){
+   batch.set(db.collection("tracking").doc(token),{
+    status:status,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   },{merge:true});
+  }
+  await batch.commit();
+  alert("Order status updated.");
+  await loadOrders();
+ }catch(err){
+  alert("Status update failed. Check that Firestore rules allow only the signed-in admin to update orders and tracking.");
+  console.error(err);
+ }
+}
+
+async function saveAdminDetails(orderId){
+ const numberValue=id=>{
+  const n=Number(document.getElementById(id).value||0);
+  return Number.isFinite(n)&&n>=0?n:0;
+ };
+ const privateData={
+  purchaseShop:document.getElementById("shop-"+orderId).value.trim(),
+  purchaseCost:numberValue("purchase-"+orderId),
+  packagingCost:numberValue("packaging-"+orderId),
+  deliveryPartnerName:document.getElementById("partner-"+orderId).value.trim(),
+  deliveryPartnerPhone:document.getElementById("partnerphone-"+orderId).value.trim(),
+  deliveryCost:numberValue("delivery-"+orderId),
+  gatewayFee:numberValue("gateway-"+orderId),
+  otherCost:numberValue("other-"+orderId),
+  finalAmount:numberValue("final-"+orderId),
+  internalNotes:document.getElementById("notes-"+orderId).value.trim(),
+  adminDetailsUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()
+ };
+ try{
+  if(!db||!auth||!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)throw new Error("Admin authentication required");
+  await db.collection("orders").doc(orderId).update(privateData);
+  alert("Admin-only purchase and delivery details saved.");
+  await loadOrders();
+ }catch(err){
+  console.error(err);
+  alert("Could not save admin details. Verify Admin login and Firestore security rules.");
+ }
+}
+
+document.getElementById("date").min=new Date().toISOString().slice(0,10);
+renderFilters();renderProducts();renderCombos();renderCart();
+</script>
+</body>
+</html>
