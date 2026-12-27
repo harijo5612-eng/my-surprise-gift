@@ -272,9 +272,14 @@ function money(n){return "₹"+Number(n||0).toLocaleString("en-IN");}
 function saveCart(){localStorage.setItem("msg_cart_v2",JSON.stringify(cart));renderCart();}
 function showOnlyView(id){
  ["homeView","categoryView","cart","order","payment","track","admin"].forEach(viewId=>{
-  const el=document.getElementById(viewId);if(el)el.classList.toggle("hidden",viewId!==id);
+  const el=document.getElementById(viewId);
+  if(el) el.classList.toggle("hidden",viewId!==id);
  });
  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openAdmin(){
+ showOnlyView("admin");
 }
 function showHome(){showOnlyView("homeView");}
 function openCategory(name){currentFilter=name;document.getElementById("categoryTitle").textContent=name;showOnlyView("categoryView");renderProducts();}
