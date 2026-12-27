@@ -557,7 +557,16 @@ function adminOrderCard(doc){
     <div><label>Delivery Cost (₹)</label><input id="delivery-${safeText(orderId)}" type="number" min="0" step="0.01" value="${deliveryCost||""}"></div>
     <div><label>Payment Gateway Fee (₹)</label><input id="gateway-${safeText(orderId)}" type="number" min="0" step="0.01" value="${gatewayFee||""}"></div>
     <div><label>Other Expense (₹)</label><input id="other-${safeText(orderId)}" type="number" min="0" step="0.01" value="${otherCost||""}"></div>
-    <div><label>Final Customer Amount (₹)</label><input id="final-${safeText(orderId)}" type="number" min="0" step="0.01" value="${Number(o.finalAmount||o.total||0)}"></div>
+    <div>
+  <label>Customer Delivery Charge (₹)</label>
+  <input
+    id="customerDelivery-${safeText(orderId)}"
+    type="number"
+    min="0"
+    step="1"
+    value="${Number(o.customerDeliveryCharge||0)}"
+    placeholder="Enter delivery charge">
+</div>
     <div class="wide"><label>Internal Notes / Receipt Reference (private)</label><textarea id="notes-${safeText(orderId)}" rows="2" maxlength="1000">${safeText(o.internalNotes||"")}</textarea></div>
    </div>
    <p class="admin-profit">Estimated Profit: ${money(profit)}</p>
