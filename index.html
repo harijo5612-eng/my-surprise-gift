@@ -615,34 +615,69 @@ async function updateStatus(orderId,token){
  }
 }
 
+
 async function saveAdminDetails(orderId){
  const numberValue=id=>{
   const n=Number(document.getElementById(id).value||0);
   return Number.isFinite(n)&&n>=0?n:0;
  };
- const privateData={
-  purchaseShop:document.getElementById("shop-"+orderId).value.trim(),
-  purchaseCost:numberValue("purchase-"+orderId),
-  packagingCost:numberValue("packaging-"+orderId),
-  deliveryPartnerName:document.getElementById("partner-"+orderId).value.trim(),
-  deliveryPartnerPhone:document.getElementById("partnerphone-"+orderId).value.trim(),
-  deliveryCost:numberValue("delivery-"+orderId),
-  gatewayFee:numberValue("gateway-"+orderId),
-  otherCost:numberValue("other-"+orderId),
-  finalAmount:numberValue("final-"+orderId),
-  internalNotes:document.getElementById("notes-"+orderId).value.trim(),
-  adminDetailsUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()
- };
+
  try{
-  if(!db||!auth||!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)throw new Error("Admin authentication required");
-  await db.collection("orders").doc(orderId).update(privateData);
-  alert("Admin-only purchase and delivery details saved.");
+  if(!db||!auth||!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
+   throw new Error("Admin authentication required");
+  }
+
+  const orderRef=db.collection("orders").doc(orderId);
+  const orderSnap=await orderRef.get();
+
+  if(!orderSnap.exists) throw new Error("Order not found");
+
+  const order=orderSnap.data();
+  const productTotal=Number(order.total||0);
+  const customerDeliveryCharge=numberValue("customerDelivery-"+orderId);
+  const finalAmount=productTotal+customerDeliveryCharge;
+
+  const privateData={
+   purchaseShop:document.getElementById("shop-"+orderId).value.trim(),
+   purchaseCost:numberValue("purchase-"+orderId),
+   packagingCost:numberValue("packaging-"+orderId),
+   deliveryPartnerName:document.getElementById("partner-"+orderId).value.trim(),
+   deliveryPartnerPhone:document.getElementById("partnerphone-"+orderId).value.trim(),
+   deliveryCost:numberValue("delivery-"+orderId),
+   gatewayFee:numberValue("gateway-"+orderId),
+   otherCost:numberValue("other-"+orderId),
+   customerDeliveryCharge:customerDeliveryCharge,
+   finalAmount:finalAmount,
+   internalNotes:document.getElementById("notes-"+orderId).value.trim(),
+   adminDetailsUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  const batch=db.batch();
+
+  batch.update(orderRef,privateData);
+
+  if(order.trackingToken){
+   const trackingRef=db.collection("tracking").doc(order.trackingToken);
+
+   batch.update(trackingRef,{
+    productTotal:productTotal,
+    deliveryCharge:customerDeliveryCharge,
+    finalAmount:finalAmount,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+  }
+
+  await batch.commit();
+
+  alert("Admin details and customer delivery charge saved.");
   await loadOrders();
+
  }catch(err){
   console.error(err);
   alert("Could not save admin details. Verify Admin login and Firestore security rules.");
  }
 }
+
 
 document.getElementById("date").min=new Date().toISOString().slice(0,10);
 renderHomeCategories();
