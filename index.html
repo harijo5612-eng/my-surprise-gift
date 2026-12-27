@@ -444,7 +444,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   saved?"success":"error"
  );
  const waUrl="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(waText);
- window.open(waUrl,"_blank");
+window.open(waUrl,"_blank");
  if(saved){cart=[];saveCart();this.reset();document.getElementById("trackingInput").value=token;}
  submit.disabled=false;submit.textContent="Submit Order & Open WhatsApp";
 });
