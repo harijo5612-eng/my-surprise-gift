@@ -61,7 +61,15 @@ footer{text-align:center;background:#fff0f6;padding:25px 15px;color:#795b6b;font
 <section id="track" class="panel hidden"><div class="view-head"><button class="btn secondary" type="button" onclick="showHome()">← Home</button><h2>🔎 Track Your Order</h2></div><p class="hint">Order confirmation-ல் கிடைத்த Tracking ID-ஐ உள்ளிடவும்.</p><div class="two"><div><label for="trackingInput">Tracking ID</label><input id="trackingInput" placeholder="Paste your tracking ID"></div><div style="align-self:end"><button class="btn" type="button" onclick="trackOrder()">Track Order</button></div></div><div id="trackingResult" class="statusline hidden" aria-live="polite"></div></section>
 <section id="admin" class="panel hidden"><h2>🔐 Admin Dashboard</h2><div id="adminLogin"><div class="two"><div><label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Firebase password"></div></div><button class="btn dark" type="button" onclick="login()">Secure Admin Login</button><p id="authMessage" class="hint" aria-live="polite"></p></div><div id="adminArea" class="hidden"><div class="section-head"><span id="adminIdentity" class="muted"></span><div><button class="btn secondary" type="button" onclick="loadOrders()">Refresh</button> <button class="btn secondary" type="button" onclick="logout()">Logout</button></div></div><p id="orderCount" class="success"></p><div id="ordersTable" class="admin-table-wrap"></div></div></section>
 </main>
-<footer><strong>MySurpriseGift.com</strong><br>Made with ❤️ for your special moments<br><span class="hint">Chennai Surprise Gift Delivery · WhatsApp: 09940 44411</span></footer>
+<footer>
+<strong>MySurpriseGift.com</strong><br>
+Made with ❤️ for your special moments<br>
+<span class="hint">Chennai Surprise Gift Delivery · WhatsApp: 09940 44411</span>
+<br><br>
+<button class="btn dark" type="button" onclick="openAdmin()">
+🔐 Admin Login
+</button>
+</footer>
 
 <div id="productModalBackdrop" class="product-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="productModalTitle" onclick="if(event.target===this)closeProductDetails()">
  <div class="product-modal">
