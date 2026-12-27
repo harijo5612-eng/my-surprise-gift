@@ -409,7 +409,10 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   });
   await batch.commit();
   saved=true;
- }catch(err){console.error("Order save failed:",err);}
+ }catch(err){
+ console.error("Order save failed:",err);
+ alert("Database Error: "+err.code+" - "+err.message);
+}
  const itemLines=order.items.map(x=>`${x.name} x ${x.qty} - ${money(x.price*x.qty)}`).join("\n");
  const waText=[
   "New MySurpriseGift.com Order Request",
