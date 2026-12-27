@@ -197,7 +197,7 @@ let cart = [];
 try { cart = JSON.parse(localStorage.getItem("msg_cart_v2") || "[]"); if (!Array.isArray(cart)) cart=[]; } catch(e) { cart=[]; }
 let currentFilter = "All";
 const categories = [
- {name:"Cakes",image:img.cakeChocolate},{name:"Flowers",image:img.flowers},{name:"Sweets",image:img.sweets},
+ {name:"Cakes",image:img.cakeChocolate},{name:"Flower Bouquet",image:"images/flower-bouquets/rose.jpg"},{name:"Sweets",image:img.sweets},
  {name:"Fruits",image:img.fruits},{name:"Dry Fruits",image:img.dryfruit},{name:"Chocolates",image:img.choco},
  {name:"Chocolate Bouquets",image:"images/chocolate-bouquets/dairy-milk.jpg"},{name:"Gifts",image:img.teddy},
  {name:"Gift Combos",image:img.combo}
