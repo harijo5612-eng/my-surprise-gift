@@ -381,6 +381,9 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  const submit=document.getElementById("submitOrder");
  submit.disabled=true;submit.textContent="Submitting...";
  const token=makeToken();
+ const trackingUrl=window.location.origin+
+ window.location.pathname+
+ "?track="+encodeURIComponent(token);
  const order={
   customer:formValue("customer"),phone:formValue("phone"),
   recipient:formValue("recipient"),recipientPhone:formValue("recipientPhone"),
@@ -418,6 +421,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   "New MySurpriseGift.com Order Request",
   "Order ID: "+(orderId||"Not generated"),
   "Tracking ID: "+token,
+  "Track Your Order: "+trackingUrl,
   "Customer: "+order.customer,
   "Customer Phone: "+order.phone,
   "Order From: "+(order.origin||"Not provided"),
@@ -479,6 +483,16 @@ async function trackOrder(){
   out.textContent="Unable to check tracking. Firestore tracking read permission or internet connection needs checking.";
  }
 }
+ window.addEventListener("DOMContentLoaded",()=>{
+ const params=new URLSearchParams(window.location.search);
+ const token=params.get("track");
+
+ if(token && /^[a-f0-9]{32}$/i.test(token)){
+  document.getElementById("trackingInput").value=token;
+  showOnlyView("track");
+  trackOrder();
+ }
+});
 
 async function login(){
  const email=formValue("adminEmail"),password=document.getElementById("adminPassword").value,msg=document.getElementById("authMessage");
