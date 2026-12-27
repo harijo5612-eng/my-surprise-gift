@@ -463,33 +463,88 @@ const PUBLIC_STATUSES = [
 ];
 const TERMINAL_STATUSES = ["Cancelled","Refund Pending","Refunded","Payment Failed"];
 
+
 async function trackOrder(){
  const token=formValue("trackingInput");
  const out=document.getElementById("trackingResult");
+
  out.classList.remove("hidden","success","error");
  out.textContent="Checking tracking status...";
- if(!token){out.classList.add("error");out.textContent="Please enter your Tracking ID.";return;}
+
+ if(!token){
+  out.classList.add("error");
+  out.textContent="Please enter your Tracking ID.";
+  return;
+ }
+
  try{
   if(!db)throw new Error("Firestore unavailable");
+
   const snap=await db.collection("tracking").doc(token).get();
-  if(!snap.exists){out.classList.add("error");out.textContent="Tracking ID not found. Please check the ID.";return;}
+
+  if(!snap.exists){
+   out.classList.add("error");
+   out.textContent="Tracking ID not found. Please check the ID.";
+   return;
+  }
+
   const data=snap.data()||{};
   const status=String(data.status||"New Order");
   const isTerminal=TERMINAL_STATUSES.includes(status);
   const idx=PUBLIC_STATUSES.indexOf(status);
+
   const progress=PUBLIC_STATUSES.map((name,i)=>
    `<div class="step ${idx>=i && !isTerminal?"done":""}">${safeText(name)}</div>`
   ).join("");
+
+  const hasPrices=
+   typeof data.productTotal==="number" &&
+   typeof data.deliveryCharge==="number" &&
+   typeof data.finalAmount==="number";
+
+  const money=value=>"₹"+Number(value).toLocaleString("en-IN");
+
+  const priceSection=hasPrices
+   ? `
+     <div style="margin:16px 0;padding:14px;border:1px solid #ddd;border-radius:10px;">
+      <h3>💰 Order Price Details</h3>
+      <p>Product Price: <strong>${money(data.productTotal)}</strong></p>
+      <p>Delivery Charge: <strong>${money(data.deliveryCharge)}</strong></p>
+      <hr>
+      <p style="font-size:18px;">Total Amount: <strong>${money(data.finalAmount)}</strong></p>
+     </div>
+    `
+   : `
+     <p class="hint">Product price and delivery charge confirmation are pending. Final amount will be displayed here after admin confirmation.</p>
+    `;
+
   out.classList.add("success");
-  out.innerHTML=`<strong>MySurpriseGift.com Order Status: ${safeText(status)}</strong>
-   <p class="hint">Your order is being handled by MySurpriseGift.com. Shop and purchasing details are kept private.</p>
-   ${isTerminal?`<p><strong>${safeText(status)}</strong></p>`:`<div class="steps">${progress}</div>`}
-   <p class="hint">For help, contact WhatsApp: 09940 44411.</p>`;
+
+  out.innerHTML=`
+   <strong>MySurpriseGift.com Order Status: ${safeText(status)}</strong>
+
+   <p class="hint">
+    Your order is being handled by MySurpriseGift.com.
+    Shop and purchasing details are kept private.
+   </p>
+
+   ${priceSection}
+
+   ${isTerminal
+    ? `<p><strong>${safeText(status)}</strong></p>`
+    : `<div class="steps">${progress}</div>`
+   }
+
+   <p class="hint">For help, contact WhatsApp: 09940 44411.</p>
+  `;
+
  }catch(err){
-  console.error(err);out.classList.add("error");
+  console.error(err);
+  out.classList.add("error");
   out.textContent="Unable to check tracking. Firestore tracking read permission or internet connection needs checking.";
  }
 }
+
  window.addEventListener("DOMContentLoaded",()=>{
  const params=new URLSearchParams(window.location.search);
  const token=params.get("track");
