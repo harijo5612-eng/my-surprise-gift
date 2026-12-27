@@ -57,7 +57,63 @@ footer{text-align:center;background:#fff0f6;padding:25px 15px;color:#795b6b;font
 <div class="field"><label for="time">Preferred Delivery Time *</label><select id="time"><option>Morning (9 AM - 12 PM)</option><option>Afternoon (12 PM - 4 PM)</option><option>Evening (4 PM - 8 PM)</option></select></div>
 <div class="field"><label for="message">Gift Message (Optional)</label><textarea id="message" rows="2" maxlength="400" placeholder="Write your wishes here"></textarea></div>
 <button class="btn" type="submit" id="submitOrder">Submit Order & Open WhatsApp</button><p class="hint">Order request database-ல் save செய்யப்பட்டு WhatsApp திறக்கும். Availability மற்றும் delivery charge உறுதி செய்த பிறகே payment செய்யவும்.</p><div id="orderMessage" class="statusline hidden" aria-live="polite"></div><div class="action-row"><button class="btn secondary" type="button" onclick="openTrackView()">Track an Existing Order</button><button class="btn secondary" type="button" onclick="showOnlyView('payment')">Payment Information</button></div></form></section>
-<section id="payment" class="panel hidden"><div class="view-head"><button class="btn secondary" type="button" onclick="showHome()">← Home</button><h2>💳 Payment Information</h2></div><p>Online card / UPI payment is not enabled yet. We will check product availability, delivery location and delivery charges first. After confirmation, we will share the final amount and payment instructions.</p><div class="notice">Please do not make any payment before we confirm product availability, delivery charges and the final amount. Payment instructions will be shared by MySurpriseGift.com.</div><div class="action-row"><button class="btn secondary" type="button" onclick="openTrackView()">Track Order</button></div></section>
+
+<section id="payment" class="panel hidden">
+  <div class="view-head">
+    <button class="btn secondary" type="button" onclick="showHome()">← Home</button>
+    <h2>💳 Make Payment</h2>
+  </div>
+
+  <p>Thank you for your order! Please complete payment only after your order availability and delivery charge are confirmed.</p>
+
+  <div class="notice">
+    <strong>Payment Details</strong>
+    <p>Payee Name: Hari Krishnan</p>
+    <p>UPI ID: hari.jo.5612-2@oksbi</p>
+    <p>Payment Amount: <strong id="upiPaymentAmount">Waiting for confirmation</strong></p>
+  </div>
+
+  <button class="btn" type="button" id="payNowBtn" onclick="openUpiPayment()">
+    Pay Now using UPI
+  </button>
+
+  <p class="hint">
+    GPay, PhonePe or another supported UPI app will open.
+    Please check the amount and payee before confirming payment.
+  </p>
+
+  <div class="notice">
+    <strong>After Payment</strong>
+    <p>Enter your UPI transaction reference / UTR number below.</p>
+  </div>
+
+  <label for="paymentUtr">UPI UTR / Transaction Reference Number</label>
+  <input
+    type="text"
+    id="paymentUtr"
+    placeholder="Enter your UTR number"
+    maxlength="50"
+    autocomplete="off"
+  >
+
+  <button class="btn" type="button" id="submitUtrBtn" onclick="submitUpiReference()">
+    Submit Payment Reference
+  </button>
+
+  <div id="paymentMessage" class="statusline hidden" aria-live="polite"></div>
+
+  <p class="hint">
+    Your payment will be verified manually by MySurpriseGift.com.
+    Order confirmation happens only after payment verification.
+  </p>
+
+  <div class="action-row">
+    <button class="btn secondary" type="button" onclick="openTrackView()">
+      Track Order
+    </button>
+  </div>
+</section>
+
 <section id="track" class="panel hidden"><div class="view-head"><button class="btn secondary" type="button" onclick="showHome()">← Home</button><h2>🔎 Track Your Order</h2></div><p class="hint">Order confirmation-ல் கிடைத்த Tracking ID-ஐ உள்ளிடவும்.</p><div class="two"><div><label for="trackingInput">Tracking ID</label><input id="trackingInput" placeholder="Paste your tracking ID"></div><div style="align-self:end"><button class="btn" type="button" onclick="trackOrder()">Track Order</button></div></div><div id="trackingResult" class="statusline hidden" aria-live="polite"></div></section>
 <section id="admin" class="panel hidden"><h2>🔐 Admin Dashboard</h2><div id="adminLogin"><div class="two"><div><label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Firebase password"></div></div><button class="btn dark" type="button" onclick="login()">Secure Admin Login</button><p id="authMessage" class="hint" aria-live="polite"></p></div><div id="adminArea" class="hidden"><div class="section-head"><span id="adminIdentity" class="muted"></span><div><button class="btn secondary" type="button" onclick="loadOrders()">Refresh</button> <button class="btn secondary" type="button" onclick="logout()">Logout</button></div></div><p id="orderCount" class="success"></p><div id="ordersTable" class="admin-table-wrap"></div></div></section>
 </main>
