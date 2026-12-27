@@ -512,12 +512,30 @@ window.open(waUrl,"_blank");
  submit.disabled=false;submit.textContent="Submit Order & Open WhatsApp";
 });
 
+function openUpiPayment(token, amount) {
+  if (!token || !amount || Number(amount) <= 0) {
+    alert("Final payment amount is not confirmed.");
+    return;
+  }
+
+  const upiUrl = "upi://pay?" + new URLSearchParams({
+    pa: "hari.jo.5612-2@oksbi",
+    pn: "Hari Krishnan",
+    am: Number(amount).toFixed(2),
+    cu: "INR",
+    tn: "MySurpriseGift Order " + token
+  }).toString();
+
+  window.location.href = upiUrl;
+}
+  
 const PUBLIC_STATUSES = [
  "New Order","Availability Check","Delivery Charge Confirmed","Awaiting Payment",
  "Payment Verified","Order Confirmed","Purchase in Progress","Purchased",
  "Packing","Delivery Booked","Out for Delivery","Delivered"
 ];
 const TERMINAL_STATUSES = ["Cancelled","Refund Pending","Refunded","Payment Failed"];
+
 
 
 async function trackOrder(){
@@ -568,38 +586,41 @@ async function trackOrder(){
       <p>Delivery Charge: <strong>${money(data.deliveryCharge)}</strong></p>
       <hr>
       <p style="font-size:18px;">Total Amount: <strong>${money(data.finalAmount)}</strong></p>
+      ${status==="Awaiting Payment"
+       ? `<button class="btn" type="button"
+            onclick="openUpiPayment('${safeText(token)}',${Number(data.finalAmount)})">
+            Pay Now using UPI
+          </button>`
+       : ""}
      </div>
     `
    : `
-     <p class="hint">Product price and delivery charge confirmation are pending. Final amount will be displayed here after admin confirmation.</p>
+     <p class="hint">Product price and delivery charge confirmation are pending.</p>
     `;
 
   out.classList.add("success");
 
   out.innerHTML=`
    <strong>MySurpriseGift.com Order Status: ${safeText(status)}</strong>
-
    <p class="hint">
     Your order is being handled by MySurpriseGift.com.
     Shop and purchasing details are kept private.
    </p>
-
    ${priceSection}
-
    ${isTerminal
     ? `<p><strong>${safeText(status)}</strong></p>`
     : `<div class="steps">${progress}</div>`
    }
-
    <p class="hint">For help, contact WhatsApp: 09940 44411.</p>
   `;
 
  }catch(err){
   console.error(err);
   out.classList.add("error");
-  out.textContent="Unable to check tracking. Firestore tracking read permission or internet connection needs checking.";
+  out.textContent="Unable to check tracking. Please check internet or Firestore permissions.";
  }
 }
+
 
  window.addEventListener("DOMContentLoaded",()=>{
  const params=new URLSearchParams(window.location.search);
